@@ -1,9 +1,10 @@
 // Ruta Diamante — service worker: funciona sin internet y se actualiza solo
-const VERSION = "ruta-diamante-2026-12-08-3";
+const VERSION = "ruta-diamante-2026-12-08-4";
 const CORE = [
   "./", "index.html", "manifest.webmanifest", "favicon.ico",
   "icons/rd-icon-192.png", "icons/rd-icon-512.png", "icons/rd-apple-touch-icon.png",
-  "icons/rd-favicon-32.png", "icons/rd-favicon-64.png", "icons/rd-diamond.png", "icons/rd-wordmark.png"
+  "icons/rd-favicon-32.png", "icons/rd-favicon-64.png", "icons/rd-diamond.png", "icons/rd-wordmark.png",
+  "img/hero-main.webp", "img/bg-land.webp", "img/bg-port.webp"
 ];
 
 self.addEventListener("install", e => {

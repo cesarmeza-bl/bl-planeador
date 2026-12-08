@@ -148,12 +148,29 @@ input:focus,select:focus{outline:2px solid var(--gold);outline-offset:0}
 .rankchips{display:flex;gap:6px;flex-wrap:wrap}
 .rankchips button{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:6px 11px;cursor:pointer;font-weight:600;font-size:13px;font-family:Poppins,sans-serif}
 .rankchips button.on{background:var(--grad);border-color:transparent;color:#fff}
+
+/* === Imágenes Ruta Diamante === */
+body{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,10,.35),rgba(10,10,10,.75)),url(img/bg-land.webp) center/cover no-repeat;pointer-events:none}
+@media (orientation:portrait){body::before{background-image:linear-gradient(180deg,rgba(10,10,10,.35),rgba(10,10,10,.75)),url(img/bg-port.webp)}}
+header.hero{position:relative;overflow:hidden;border-radius:20px;border:1px solid #3a1a06;padding:22px 22px 20px;min-height:280px;align-items:flex-end;
+ background:linear-gradient(90deg,rgba(10,10,10,.94) 0%,rgba(10,10,10,.78) 38%,rgba(10,10,10,.15) 72%,rgba(10,10,10,.05) 100%),linear-gradient(0deg,rgba(10,10,10,.85),transparent 50%),url(img/hero-main.webp) 75% 35%/cover no-repeat #0a0a0a;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+header.hero .countdown{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:rgba(20,8,0,.72)}
+.vhero{position:relative;overflow:hidden;border-radius:18px;border:1px solid #3a1a06;min-height:210px;margin-bottom:14px;display:flex;align-items:flex-end;padding:20px 22px;
+ background:linear-gradient(90deg,rgba(10,10,10,.93) 0%,rgba(10,10,10,.7) 40%,rgba(10,10,10,.1) 78%),linear-gradient(0deg,rgba(10,10,10,.7),transparent 55%),var(--img) var(--pos,70% 50%)/cover no-repeat #0a0a0a}
+.vhero small{display:block;color:#ffb27a;font-weight:700;letter-spacing:.16em;font-size:11px;text-transform:uppercase}
+.vhero h2{font-family:Anton,Poppins,sans-serif;font-weight:400;font-size:38px;line-height:1.05;text-transform:uppercase;margin:4px 0 2px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.vhero p{margin:0;color:#e9e1da;max-width:420px;font-size:14.5px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.vhero::after{content:"";position:absolute;left:22px;bottom:0;width:70px;height:3px;background:var(--grad);border-radius:3px 3px 0 0}
+@media(max-width:620px){header.hero{min-height:0;padding:18px 16px;background:linear-gradient(180deg,rgba(10,10,10,.35) 0%,rgba(10,10,10,.7) 45%,rgba(10,10,10,.95) 100%),url(img/hero-main.webp) 70% 30%/cover no-repeat #0a0a0a}
+ .vhero{min-height:150px;padding:16px;background:linear-gradient(0deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.45) 55%,rgba(10,10,10,.1) 100%),var(--img) var(--pos,70% 50%)/cover no-repeat #0a0a0a}
+ .vhero h2{font-size:30px}.vhero p{font-size:13.5px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <div class="instbar" id="instBar"><span id="instTxt"></span><button class="btn sm" id="instBtn" style="display:none">Instalar app</button><button class="x" id="instX" aria-label="Cerrar">×</button></div>
-<header>
+<header class="hero">
   <div>
     <div class="brand"><img src="icons/rd-diamond.png" alt="" class="gem"><img src="icons/rd-wordmark.png" alt="Ruta Diamante" class="word"></div>
     <div class="kicker">Planeador de rango · Bodylogic <span class="sync ok" id="sync">Guardado en tu celular</span></div>
@@ -182,6 +199,7 @@ input:focus,select:focus{outline:2px solid var(--gold);outline-offset:0}
 
 <!-- PLANEADOR -->
 <section class="view on" id="v-planeador">
+  <div class="vhero" style="--img:url(img/tab-planeador.webp);--pos:70% 22%"><div><small>Estrategia</small><h2>Planeador</h2><p>Tu mes, trazado paso a paso hasta el rango que vas a calificar.</p></div></div>
   <div class="card">
     <h3>1. ¿Qué rango vas a calificar este mes?</h3>
     <div class="rankchips" id="rankChips"></div>
@@ -226,6 +244,7 @@ input:focus,select:focus{outline:2px solid var(--gold);outline-offset:0}
 
 <!-- PROSPECTOS -->
 <section class="view" id="v-prospectos">
+  <div class="vhero" style="--img:url(img/tab-prospectos.webp);--pos:60% 40%"><div><small>Conexión</small><h2>Prospectos</h2><p>Cada conversación puede ser tu próximo socio.</p></div></div>
   <div class="card" style="margin-bottom:12px">
     <h3>Seguimiento a prospectos</h3>
     <p class="note" style="margin:0">Escribe el nombre, la etapa y una nota. Elige fecha y hora del seguimiento y toca <b>“Agendar en Google Calendar”</b>: se abre el evento listo en tu calendario y solo tienes que guardarlo. La alarma suena con el aviso que tengas configurado en Google Calendar (puedes cambiarlo antes de guardar). Esta lista es permanente: no cambia con el mes.</p>
@@ -249,6 +268,7 @@ input:focus,select:focus{outline:2px solid var(--gold);outline-offset:0}
 
 <!-- TABLERO -->
 <section class="view" id="v-tablero">
+  <div class="vhero" style="--img:url(img/tab-tablero.webp);--pos:70% 50%"><div><small>Resultados</small><h2>Tablero</h2><p>Lo que se mide, se logra.</p></div></div>
   <div class="grid g4">
     <div class="card kpi"><div class="lbl">Volumen balanceado</div><div class="val" id="kVB">0</div><div class="meta" id="kVBm"></div><div class="bar"><i id="bVB"></i></div></div>
     <div class="card kpi"><div class="lbl">Líneas directas activas</div><div class="val" id="kLA">0</div><div class="meta" id="kLAm"></div><div class="bar"><i id="bLA"></i></div></div>
@@ -265,6 +285,7 @@ input:focus,select:focus{outline:2px solid var(--gold);outline-offset:0}
 
 <!-- LINEAS -->
 <section class="view" id="v-lineas">
+  <div class="vhero" style="--img:url(img/tab-lineas.webp);--pos:60% 50%"><div><small>Estructura</small><h2>Mis líneas</h2><p>La red que estás construyendo, línea por línea.</p></div></div>
   <div class="grid g3" style="margin-bottom:14px">
     <div class="card kpi"><div class="lbl">Tu volumen personal</div><input type="number" id="personal" min="0" step="10" style="margin-top:8px;font-size:20px;font-weight:700"><div class="meta" id="personalMeta"></div></div>
     <div class="card kpi"><div class="lbl">Volumen de organización</div><div class="val" id="kVO">0</div><div class="meta">suma sin topes</div></div>
@@ -287,16 +308,19 @@ input:focus,select:focus{outline:2px solid var(--gold);outline-offset:0}
 
 <!-- SOCIOS -->
 <section class="view" id="v-socios">
+  <div class="vhero" style="--img:url(img/tab-socios.webp);--pos:40% 18%"><div><small>Liderazgo</small><h2>Socios a formar</h2><p>Te llevo conmigo a la cima.</p></div></div>
   <div class="card" style="margin-bottom:14px"><h3 id="sTitle">Qué necesita cada socio</h3><div class="grid g3" id="sReq"></div><p class="note" id="sNote" style="margin-bottom:0"></p></div>
   <div class="grid g4" id="beCards"></div>
   <p class="note" style="margin-top:10px">Marca quién es socio en la pestaña “Mis líneas”. Aquí registras el avance de cada uno hacia su rango.</p>
 </section>
 
 <!-- SEMANAS -->
-<section class="view" id="v-semanas"><div class="grid g4" id="weeks"></div></section>
+<section class="view" id="v-semanas">
+  <div class="vhero" style="--img:url(img/tab-semanas.webp);--pos:55% 60%"><div><small>Constancia</small><h2>Plan semanal</h2><p>Una semana a la vez, sin saltarte un paso.</p></div></div><div class="grid g4" id="weeks"></div></section>
 
 <!-- ACTIVIDAD -->
 <section class="view" id="v-actividad">
+  <div class="vhero" style="--img:url(img/tab-actividad.webp);--pos:45% 15%"><div><small>Disciplina</small><h2>Actividad diaria</h2><p>Los campeones se forman cuando nadie los ve.</p></div></div>
   <div class="grid g2">
     <div class="card">
       <h3>Calculadora de actividad</h3>
@@ -324,6 +348,7 @@ input:focus,select:focus{outline:2px solid var(--gold);outline-offset:0}
 
 <!-- BONOS -->
 <section class="view" id="v-bonos">
+  <div class="vhero" style="--img:url(img/tab-bonos.webp);--pos:60% 50%"><div><small>Recompensa</small><h2>Bonos</h2><p>El fruto de tu trabajo y de tu equipo.</p></div></div>
   <div class="grid g3">
     <div class="card"><h3>Tu fecha de afiliación</h3><input type="date" id="affDate"><p class="note" id="affNote" style="margin-bottom:0"></p></div>
     <div class="card kpi"><div class="lbl">Bonos posibles por este plan</div><div class="val" id="bTotUSD">0 USD</div><div class="meta" id="bTotMXN"></div></div>
@@ -354,6 +379,7 @@ input:focus,select:focus{outline:2px solid var(--gold);outline-offset:0}
 
 <!-- RESPALDO -->
 <section class="view" id="v-respaldo">
+  <div class="vhero" style="--img:url(img/tab-respaldo.webp);--pos:60% 50%"><div><small>Seguridad</small><h2>Respaldo</h2><p>Tu avance, protegido.</p></div></div>
   <div class="card" style="margin-bottom:14px">
     <h3>¿Dónde se guardan tus datos?</h3>
     <p style="margin:0" id="whereTxt"></p>
