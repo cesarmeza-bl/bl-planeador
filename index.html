@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Planeador">
+<meta name="description" content="Tu rango, tu actividad diaria y tus prospectos en una sola app. Equipo makers.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="makers.">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Planeador de Rango · makers.">
+<meta property="og:description" content="Tu rango, tu actividad diaria y tus prospectos en una sola app.">
+<meta property="og:url" content="https://planeador.somosabundancia.com/">
+<meta property="og:image" content="https://planeador.somosabundancia.com/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="makers. · Planeador de Rango">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://planeador.somosabundancia.com/og-image.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Planeador de Rango · makers.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--panel:#141414;--panel2:#1d1d1d;--line:#2c2c2c;--ink:#ffffff;--muted:#a9a9a9;--gold:#ff6a00;--gold2:#ff9a2e;--grad:linear-gradient(90deg,#ff3d00,#ff8a00);--ok:#3fbf7f;--warn:#ff9a2e;--bad:#ff4d3d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,sans-serif;font-size:15px;line-height:1.45}
+h1,h2,h3,.mont{font-family:Poppins,system-ui,sans-serif;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left))}
+.instbar{display:none;align-items:center;gap:10px;background:#141414;border:1px solid var(--gold);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-size:13.5px}
+.instbar.on{display:flex}
+.instbar .btn{white-space:nowrap}
+.instbar .x{margin-left:auto;background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer}
+header{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.kicker{color:var(--muted);font-weight:700;letter-spacing:.14em;font-size:12px;text-transform:uppercase;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+h1{font-family:Anton,Poppins,sans-serif;font-size:46px;font-weight:400;letter-spacing:.01em;text-transform:uppercase;line-height:1.02;margin-top:10px}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin-top:4px}
+.navbadge{display:inline-block;min-width:18px;padding:0 5px;border-radius:99px;background:#ff3d3d;color:#fff;font-size:11px;line-height:18px;margin-left:4px;text-align:center}
+.findbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.findbar .srch{flex:1 1 220px;position:relative}
+.findbar .srch input{padding-left:34px}
+.findbar .srch:before{content:"🔍";position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.7}
+.findbar select{flex:0 1 230px;width:auto;max-width:100%}
+@media(max-width:620px){.findbar select{flex:1 1 100%}}
+.findnote{font-size:12.5px;color:var(--muted);margin:-4px 0 10px}
+.pr-sum{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pr-sum button{background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:7px 12px;font-weight:600;cursor:pointer;font-family:Poppins,sans-serif;font-size:13px}
+.pr-sum button.on{border-color:var(--gold);color:#fff}
+.pr-sum b{color:#fff;margin-left:4px}
+.pr{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;display:grid;grid-template-columns:28px 1.3fr 1.1fr 1fr;gap:10px;align-items:start}
+.pr.due{border-color:#ff3d3d;box-shadow:0 0 0 1px rgba(255,61,61,.35)}
+.pr.today{border-color:var(--gold)}
+.pr.dup input[data-pf=name]{border-color:#ff9a2e}
+.dupmsg{margin-top:6px;font-size:12.5px;font-weight:600;color:#ffb066;background:#2a1406;border:1px solid #7a3a10;border-radius:8px;padding:5px 8px}
+.pr .idx{font-family:Anton,Poppins,sans-serif;color:var(--gold);font-size:20px;line-height:36px;text-align:center}
+.pr label{display:block;font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin:0 0 4px}
+.pr .row2{display:flex;gap:6px}
+.pr textarea{background:#0f0f0f;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 9px;font:inherit;width:100%;min-height:38px;resize:vertical}
+.pr .acts{grid-column:2/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lnk{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border-radius:9px;padding:7px 12px;font-weight:700;font-size:13px}
+.lnk.cal{background:var(--grad);color:#fff}.lnk.wa{background:#1f8f4e;color:#fff}
+.lnk.off{background:#262626;color:#777;pointer-events:none}
+@media(max-width:820px){.pr{grid-template-columns:28px 1fr}.pr .acts{grid-column:1/-1}.pr>div.c3,.pr>div.c4{grid-column:2/-1}}
+.brand{margin-bottom:14px}.brand .logo{height:46px;display:block}.brand .tag{color:#ff6a00;font-weight:600;font-size:10.5px;letter-spacing:.42em;text-transform:uppercase;margin-top:7px}
+body{background:radial-gradient(900px 420px at 85% -120px,rgba(255,90,0,.22),transparent 70%),var(--bg);background-attachment:fixed}
+.bar i{background:var(--grad)!important}
+@media(max-width:620px){.brand .logo{height:36px}h1{font-size:36px}}
+.monthnav{display:inline-flex;align-items:center;gap:6px;margin-top:8px}
+.monthnav button{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:16px}
+.monthnav b{font-family:Poppins,system-ui,sans-serif;min-width:150px;text-align:center;text-transform:capitalize}
+.countdown{background:radial-gradient(120% 140% at 50% 0%,#3a1600,#140800 70%);border:1px solid #ff6a00;box-shadow:0 0 24px rgba(255,106,0,.25);border-radius:14px;padding:12px 18px;text-align:center;min-width:220px}
+.countdown b{display:block;font-family:Anton,Poppins,sans-serif;font-weight:400;font-size:40px;line-height:1.1;color:#fff}
+.countdown small{color:#ffb27a;display:block}
+.countdown .hm{font-family:Poppins,system-ui,sans-serif;color:#ff9a2e;font-weight:600;font-size:13px}
+.sync{font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:none;padding:2px 9px;border-radius:99px;background:#262626;color:var(--muted)}
+.sync.ok{background:#123d29;color:#7fe0ad}.sync.busy{background:#3a1f08;color:#ffb066}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 18px}
+nav button{background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:9px 14px;border-radius:999px;font-weight:600;cursor:pointer;font-family:Poppins,sans-serif}
+nav button.on{background:var(--grad);color:#fff;border-color:transparent}
+.view{display:none}.view.on{display:block}
+.grid{display:grid;gap:14px}
+.grid>*{min-width:0}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1.25fr 1fr}.g2e{grid-template-columns:1fr 1fr}
+@media(max-width:900px){.g4,.g3,.g2,.g2e{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.g4,.g3,.g2,.g2e{grid-template-columns:1fr}h1{font-size:25px}.countdown{width:100%}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{font-size:15px;margin-bottom:10px}
+.kpi .lbl{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.kpi .val{font-family:Poppins,system-ui,sans-serif;font-weight:800;font-size:28px;margin-top:4px}
+.kpi .meta{color:var(--muted);font-size:13px}
+.bar{height:10px;background:#0f0f0f;border-radius:99px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px;transition:width .3s}
+.req{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.req:last-child{border:0}
+.dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.dot.ok{background:var(--ok);color:#06210f}.dot.no{background:#2e2e2e;color:var(--muted)}
+.req .t{flex:1}.req .v{color:var(--muted);font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:6px;border-bottom:1px solid #222;vertical-align:middle}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.rec td{background:#2a1406}
+input[type=text],input[type=email],input[type=number],input[type=date],input[type=time],select{color-scheme:dark;background:#0f0f0f;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 9px;font:inherit;width:100%}
+input[type=number]{text-align:right}
+select{cursor:pointer}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:0}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.p-ok{background:#123d29;color:#7fe0ad}.p-warn{background:#3a1f08;color:#ffb066}.p-off{background:#262626;color:var(--muted)}.p-gold{background:#3a1a05;color:#ff9a2e}.p-bad{background:#4a1f1c;color:#f39c94}
+.btn{background:var(--grad);color:#fff;border:0;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer;font-family:Poppins,sans-serif}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.note{color:var(--muted);font-size:13px}
+.formula{background:var(--panel2);border-left:4px solid var(--gold);border-radius:10px;padding:14px 16px;font-family:Poppins,system-ui,sans-serif;font-weight:600}
+.formula .row{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+.formula .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;color:var(--gold2);font-size:18px}
+.week{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.week .hd{display:flex;justify-content:space-between;align-items:baseline}
+.week .num{font-family:Poppins,system-ui,sans-serif;font-weight:800;color:var(--gold);font-size:13px;letter-spacing:.1em}
+.week h3{font-size:17px}
+.targets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.targets div{background:var(--panel2);border-radius:9px;padding:8px 10px}
+.targets b{font-family:Poppins,system-ui,sans-serif;font-size:18px;display:block}
+.targets span{font-size:12px;color:var(--muted)}
+.chk{display:flex;gap:9px;align-items:flex-start;padding:5px 0;cursor:pointer}
+.chk input{margin-top:3px;accent-color:var(--gold);width:16px;height:16px;flex:none}
+.chk.done span{color:var(--muted);text-decoration:line-through}
+.be-card{background:var(--panel2);border-radius:12px;padding:12px;border:1px solid var(--line)}
+.be-card.ok{border-color:var(--ok)}
+.be-card label{font-size:12px;color:var(--muted);display:block;margin:6px 0 3px}
+.be-card .r{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.sec-title{display:flex;justify-content:space-between;align-items:center;margin:22px 0 10px;gap:10px;flex-wrap:wrap}
+.sec-title h2{font-size:20px}
+.field label{display:block;font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.foot{margin-top:26px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:12px}
+.warnbox{background:#24140a;border:1px solid #7a3a10;color:#ffc79a;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:10px}
+.okbox{background:#10301f;border:1px solid #1f6a43;color:#a6e9c4;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:10px}
+.big{font-family:Poppins,system-ui,sans-serif;font-weight:800;font-size:26px;color:var(--gold2)}
+.rankchips{display:flex;gap:6px;flex-wrap:wrap}
+.rankchips button{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:6px 11px;cursor:pointer;font-weight:600;font-size:13px;font-family:Poppins,sans-serif}
+.rankchips button.on{background:var(--grad);border-color:transparent;color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="instbar" id="instBar"><span id="instTxt"></span><button class="btn sm" id="instBtn" style="display:none">Instalar app</button><button class="x" id="instX" aria-label="Cerrar">×</button></div>
+<header>
+  <div>
+    <div class="brand"><img src="icons/logo-white.png" alt="makers." class="logo"><div class="tag">Creados para transformar</div></div>
+    <div class="kicker">Planeador de rango · Bodylogic <span class="sync ok" id="sync">Guardado en tu celular</span></div>
+    <h1>Ruta a <span id="hRank">ORO</span></h1>
+    <div class="sub" id="hSub"></div>
+    <div class="monthnav"><button id="mPrev" aria-label="Mes anterior">‹</button><b id="mName"></b><button id="mNext" aria-label="Mes siguiente">›</button><button id="mToday" class="btn ghost sm" style="width:auto;height:auto">Hoy</button></div>
+  </div>
+  <div class="countdown"><b id="cdDays">–</b><small id="cdLbl">días para el cierre</small><span class="hm" id="cdHM"></span></div>
+</header>
+
+<nav id="nav">
+  <button data-v="planeador" class="on">Planeador</button>
+  <button data-v="prospectos">Prospectos <span class="navbadge" id="navDue" style="display:none"></span></button>
+  <button data-v="tablero">Tablero</button>
+  <button data-v="lineas">Mis líneas</button>
+  <button data-v="socios">Socios a formar</button>
+  <button data-v="semanas">Plan semanal</button>
+  <button data-v="actividad">Actividad diaria</button>
+  <button data-v="bonos">Bonos</button>
+  <button data-v="respaldo">Respaldo</button>
+</nav>
+<div id="localBanner" class="warnbox" style="display:none;margin:-6px 0 16px;display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+  <span id="localBannerTxt">Tus datos se guardan solo en este dispositivo. Haz un respaldo para no perder tu plan.</span>
+  <button class="btn sm" data-goto="respaldo">Hacer respaldo</button>
+</div>
+
+<!-- PLANEADOR -->
+<section class="view on" id="v-planeador">
+  <div class="card">
+    <h3>1. ¿Qué rango vas a calificar este mes?</h3>
+    <div class="rankchips" id="rankChips"></div>
+    <div class="grid g4" style="margin-top:14px" id="rankReq"></div>
+  </div>
+
+  <div class="grid g2e" style="margin-top:14px">
+    <div class="card">
+      <h3>2. Tu punto de partida y tu meta de líneas</h3>
+      <div class="grid g2e">
+        <div class="field"><label>Líneas directas hoy</label><input type="number" min="0" id="pL0"></div>
+        <div class="field"><label>Meta de líneas directas activas</label><input type="number" min="1" id="pL"></div>
+        <div class="field"><label>Colchón sobre la meta (%)</label><input type="number" min="0" max="50" id="pBuf"></div>
+        <div class="field"><label>Pts promedio por línea de apoyo</label><input type="number" min="100" step="10" id="pFill"></div>
+      </div>
+      <p class="note" style="margin-bottom:0">Las líneas de apoyo son tus directos activos que no son socios a formar. Con 100 pts cada una ya cuentan como activas.</p>
+    </div>
+    <div class="card">
+      <h3>3. Socios que debes formar</h3>
+      <div class="grid g2e">
+        <div class="field"><label>Rango de los socios</label><select id="pPR"></select></div>
+        <div class="field"><label>¿Cuántos socios?</label><input type="number" min="0" id="pPN"></div>
+      </div>
+      <div id="pSugNote"></div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="pUseSug">Usar la sugerencia</button></div>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h3>Opciones para llegar a la meta</h3>
+      <p class="note" style="margin-top:0">Cada fila es un camino distinto. La sugerida reparte el volumen en unas 4 piernas fuertes, sin pasar el tope por línea.</p>
+      <div style="overflow-x:auto"><table><thead><tr><th>Socios de rango</th><th class="num">Cuántos</th><th class="num">Pts c/u que cuentan</th><th class="num">Vol. proyectado</th><th></th></tr></thead><tbody id="optRows"></tbody></table></div>
+    </div>
+    <div class="card">
+      <h3>Tu estructura proyectada</h3>
+      <div class="formula" id="formula"></div>
+      <div id="formulaNote"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROSPECTOS -->
+<section class="view" id="v-prospectos">
+  <div class="card" style="margin-bottom:12px">
+    <h3>Seguimiento a prospectos</h3>
+    <p class="note" style="margin:0">Escribe el nombre, la etapa y una nota. Elige fecha y hora del seguimiento y toca <b>“Agendar en Google Calendar”</b>: se abre el evento listo en tu calendario y solo tienes que guardarlo. La alarma suena con el aviso que tengas configurado en Google Calendar (puedes cambiarlo antes de guardar). Esta lista es permanente: no cambia con el mes.</p>
+  </div>
+  <div id="prDupBanner"></div>
+  <div class="findbar">
+    <div class="srch"><input type="text" id="prQ" placeholder="Buscar por nombre o teléfono" autocomplete="off"></div>
+    <select id="prStage">
+      <option value="">Todas las etapas</option>
+      <option value="*">⭐ De interés</option>
+      <option value="inv">Invitado</option><option value="pre">Vio presentación</option><option value="seg">En seguimiento</option>
+      <option value="afi">Afiliado</option><option value="cli">Cliente preferente</option><option value="no">No interesado</option><option value="-">Sin etapa</option>
+    </select>
+  </div>
+  <div class="pr-sum" id="prSum"></div>
+  <div class="findnote" id="prFindNote"></div>
+  <div id="prList"></div>
+  <button class="btn" id="prAdd" style="width:100%;padding:13px;margin-top:4px">+ Agregar prospecto</button>
+  <p class="note" style="text-align:center;margin:8px 0 0" id="prCount"></p>
+</section>
+
+<!-- TABLERO -->
+<section class="view" id="v-tablero">
+  <div class="grid g4">
+    <div class="card kpi"><div class="lbl">Volumen balanceado</div><div class="val" id="kVB">0</div><div class="meta" id="kVBm"></div><div class="bar"><i id="bVB"></i></div></div>
+    <div class="card kpi"><div class="lbl">Líneas directas activas</div><div class="val" id="kLA">0</div><div class="meta" id="kLAm"></div><div class="bar"><i id="bLA"></i></div></div>
+    <div class="card kpi"><div class="lbl" id="kPRl">Socios formados</div><div class="val" id="kPR">0</div><div class="meta" id="kPRm"></div><div class="bar"><i id="bPR"></i></div></div>
+    <div class="card kpi"><div class="lbl">Te faltan</div><div class="val" id="kFalta">0</div><div class="meta" id="kRitmo"></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3 id="reqTitle">Requisitos</h3><div id="reqList"></div><div id="capWarn"></div></div>
+    <div class="card"><h3>El modelo de este mes</h3><div class="formula" id="formula2"></div></div>
+  </div>
+  <div class="sec-title"><h2>Puntos de control semanales</h2></div>
+  <div class="card" style="overflow-x:auto"><table><thead><tr><th>Corte</th><th class="num">Líneas directas</th><th class="num">Vol. balanceado</th><th class="num" id="cpPR">Socios</th><th>Estado</th></tr></thead><tbody id="checkpoints"></tbody></table></div>
+</section>
+
+<!-- LINEAS -->
+<section class="view" id="v-lineas">
+  <div class="grid g3" style="margin-bottom:14px">
+    <div class="card kpi"><div class="lbl">Tu volumen personal</div><input type="number" id="personal" min="0" step="10" style="margin-top:8px;font-size:20px;font-weight:700"><div class="meta" id="personalMeta"></div></div>
+    <div class="card kpi"><div class="lbl">Volumen de organización</div><div class="val" id="kVO">0</div><div class="meta">suma sin topes</div></div>
+    <div class="card kpi"><div class="lbl">Volumen balanceado</div><div class="val" id="kVB2">0</div><div class="meta" id="kVB2m"></div></div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+      <h3 style="margin:0">Registro de líneas directas</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="addLine">+ Añadir línea</button><button class="btn ghost" id="resetMonth">Reiniciar este mes</button></div>
+    </div>
+    <div class="findbar" style="margin-top:4px">
+      <div class="srch"><input type="text" id="lnQ" placeholder="Buscar línea por nombre" autocomplete="off"></div>
+      <select id="lnF"><option value="">Todas las líneas</option><option value="act">Activas (100 pts o más)</option><option value="inact">Sin actividad</option><option value="soc">Socios a formar</option><option value="tope">En el tope</option></select>
+    </div>
+    <div class="findnote" id="lnFindNote"></div>
+    <p class="note" style="margin:0 0 8px">Escribe los puntos totales de cada línea (la persona directa más todo lo que tiene debajo). Una línea con 100 pts o más se considera activa. Marca como “socio” a quienes estás formando.</p>
+    <div style="overflow-x:auto"><table><thead><tr><th>#</th><th style="min-width:160px">Nombre</th><th class="num" style="width:120px">Pts de la línea</th><th style="width:90px">¿Activa?</th><th style="width:90px">Socio</th><th class="num">Cuenta</th><th></th></tr></thead><tbody id="lineRows"></tbody></table></div>
+  </div>
+</section>
+
+<!-- SOCIOS -->
+<section class="view" id="v-socios">
+  <div class="card" style="margin-bottom:14px"><h3 id="sTitle">Qué necesita cada socio</h3><div class="grid g3" id="sReq"></div><p class="note" id="sNote" style="margin-bottom:0"></p></div>
+  <div class="grid g4" id="beCards"></div>
+  <p class="note" style="margin-top:10px">Marca quién es socio en la pestaña “Mis líneas”. Aquí registras el avance de cada uno hacia su rango.</p>
+</section>
+
+<!-- SEMANAS -->
+<section class="view" id="v-semanas"><div class="grid g4" id="weeks"></div></section>
+
+<!-- ACTIVIDAD -->
+<section class="view" id="v-actividad">
+  <div class="grid g2">
+    <div class="card">
+      <h3>Calculadora de actividad</h3>
+      <p class="note" style="margin-top:0">Ajusta tus tasas reales de conversión. Los valores iniciales son un supuesto de partida.</p>
+      <table><tbody>
+        <tr><td>Afiliaciones directas que necesitas</td><td class="num" style="width:110px"><b id="aNeed">0</b></td></tr>
+        <tr><td>De cada 10 invitaciones, ¿cuántas ven una presentación?</td><td><input type="number" id="aInv" min="1" max="10"></td></tr>
+        <tr><td>De cada 10 presentaciones, ¿cuántas se afilian?</td><td><input type="number" id="aCl" min="1" max="10"></td></tr>
+        <tr><td>Días que quedan en el mes</td><td class="num"><b id="aDays">0</b></td></tr>
+      </tbody></table>
+    </div>
+    <div class="card">
+      <h3>Tu actividad mínima</h3>
+      <div class="grid g3">
+        <div class="kpi"><div class="lbl">Invitaciones</div><div class="val" id="oInv">–</div><div class="meta" id="oInvD"></div></div>
+        <div class="kpi"><div class="lbl">Presentaciones</div><div class="val" id="oPre">–</div><div class="meta" id="oPreD"></div></div>
+        <div class="kpi"><div class="lbl">Seguimientos</div><div class="val" id="oSeg">–</div><div class="meta">2 por presentación</div></div>
+      </div>
+      <div class="warnbox" id="aTeam"></div>
+    </div>
+  </div>
+  <div class="sec-title"><h2>Bitácora diaria</h2><button class="btn ghost" id="clearLog">Limpiar bitácora</button></div>
+  <div class="card" style="overflow-x:auto"><table><thead><tr><th>Día</th><th class="num">Invitaciones</th><th class="num">Presentaciones</th><th class="num">Seguimientos</th><th class="num">Afiliaciones</th></tr></thead><tbody id="logRows"></tbody><tfoot><tr id="logTot"></tr></tfoot></table></div>
+</section>
+
+<!-- BONOS -->
+<section class="view" id="v-bonos">
+  <div class="grid g3">
+    <div class="card"><h3>Tu fecha de afiliación</h3><input type="date" id="affDate"><p class="note" id="affNote" style="margin-bottom:0"></p></div>
+    <div class="card kpi"><div class="lbl">Bonos posibles por este plan</div><div class="val" id="bTotUSD">0 USD</div><div class="meta" id="bTotMXN"></div></div>
+    <div class="card kpi"><div class="lbl">Bono por avance del rango meta</div><div class="val" id="bAvUSD">–</div><div class="meta" id="bAvMeta"></div></div>
+  </div>
+
+  <div class="grid g2e" style="margin-top:14px">
+    <div class="card"><h3 id="bAvTitle">Bono Avance de Rango</h3><div id="bAvBody"></div></div>
+    <div class="card"><h3>Bono Desarrollo de Líderes</h3><div id="bLdBody"></div></div>
+  </div>
+  <div class="grid g2e" style="margin-top:14px">
+    <div class="card"><h3>Bono Impulso (Bronce a Plata Ejecutivo)</h3><div id="bImBody"></div></div>
+    <div class="card">
+      <h3>Bonos de Inicio Rápido (se pagan cada semana)</h3>
+      <table><thead><tr><th>Paquete</th><th class="num">Bono</th><th class="num" style="width:96px">Afiliados</th><th class="num">Subtotal</th></tr></thead>
+      <tbody>
+        <tr><td>Kit 500</td><td class="num">$3,000</td><td><input type="number" id="k500" min="0"></td><td class="num" id="s500">$0</td></tr>
+        <tr><td>Kit 200</td><td class="num">$1,200</td><td><input type="number" id="k200" min="0"></td><td class="num" id="s200">$0</td></tr>
+        <tr><td>Kit de Inicio</td><td class="num">$100</td><td><input type="number" id="kIni" min="0"></td><td class="num" id="sIni">$0</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3"><b>Total Inicio Rápido</b></td><td class="num"><b id="sFR" style="color:var(--gold2)">$0</b></td></tr></tfoot></table>
+      <p class="note" style="margin-bottom:0">Montos tal como aparecen en el plan. Verifica la moneda con la compañía; por eso no se suman a los bonos en USD.</p>
+    </div>
+  </div>
+  <div class="sec-title"><h2>Tu ventana de pago acelerado por rango</h2></div>
+  <div class="card" style="overflow-x:auto"><table><thead><tr><th>Rango</th><th class="num">Periodo acelerado</th><th>Último mes para calificar</th><th class="num">Acelerado</th><th class="num">Pago único</th><th>Estado en el mes planeado</th></tr></thead><tbody id="accRows"></tbody></table></div>
+</section>
+
+<!-- RESPALDO -->
+<section class="view" id="v-respaldo">
+  <div class="card" style="margin-bottom:14px">
+    <h3>¿Dónde se guardan tus datos?</h3>
+    <p style="margin:0" id="whereTxt"></p>
+    <p class="note" style="margin-bottom:0">Cada persona que usa esta app tiene su propio plan. Nadie más puede ver ni modificar tus datos, y tú no puedes ver ni modificar los de otros.</p>
+  </div>
+  <div class="grid g2e">
+    <div class="card">
+      <h3>1. Crear respaldo</h3>
+      <p class="note" style="margin-top:0">Genera un código con todo tu plan (todos los meses, líneas, socios, bitácora y fecha de afiliación). Cópialo y guárdalo en tus notas o mándatelo por WhatsApp.</p>
+      <button class="btn" id="bkMake">Generar código de respaldo</button>
+      <textarea id="bkOut" readonly style="display:none;margin-top:10px;width:100%;height:120px;background:#0f0f0f;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font:12px/1.4 monospace;word-break:break-all"></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost sm" id="bkCopy" style="display:none">Copiar código</button><span class="note" id="bkMsg"></span></div>
+      <p class="note" id="bkLast" style="margin-bottom:0"></p>
+    </div>
+    <div class="card">
+      <h3>2. Restaurar en este dispositivo</h3>
+      <p class="note" style="margin-top:0">Pega aquí un código de respaldo. Reemplaza lo que tengas guardado en este dispositivo.</p>
+      <textarea id="bkIn" placeholder="Pega tu código de respaldo aquí" style="width:100%;height:120px;background:#0f0f0f;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font:12px/1.4 monospace;word-break:break-all"></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap"><button class="btn" id="bkLoad">Restaurar</button><span class="note" id="bkInMsg"></span></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Instalar la app en tu celular</h3>
+    <p class="note" style="margin:0"><b>iPhone:</b> abre planeador.somosabundancia.com en <b>Safari</b>, toca Compartir ⬆ y luego “Agregar a inicio”. <b>Android:</b> abre la app en Chrome y toca <b>Instalar app</b> (o menú ⋮ → “Instalar aplicación”). Ábrela siempre desde el ícono: se ve a pantalla completa y funciona sin internet.</p>
+  </div>
+</section>
+
+<div class="foot">Fuente de requisitos y bonos: Plan de Compensación Bodylogic 2026. El cierre se calcula al último día del mes a las 23:59 (hora de tu dispositivo); confirma con la compañía la hora exacta. Las sugerencias son un modelo de planeación, no una garantía de calificación.</div>
+</div>
+
+<script>
+/* ===== Datos del plan de compensación ===== */
+const R=[
+ {k:'JR',n:'Junior',vd:100,ln:1},
+ {k:'JE',n:'Junior Ejecutivo',vd:100,ln:2},
+ {k:'BR',n:'Bronce',vd:100,ln:2,vb:1200,cap:480,imp:{usd:40,m:3}},
+ {k:'BE',n:'Bronce Ejecutivo',vd:100,ln:3,vb:2300,cap:920,imp:{usd:60,m:5}},
+ {k:'PL',n:'Plata',vd:200,ln:3,vb:4000,cap:1600,imp:{usd:80,m:7}},
+ {k:'PE',n:'Plata Ejecutivo',vd:200,ln:3,vb:6000,cap:2400,imp:{usd:100,m:9}},
+ {k:'OR',n:'Oro',vd:200,ln:3,vb:10000,cap:4000,av:{p:5,n:2,mo:750,tot:1500,uni:500},ld:{n:2,mo:250,tot:500}},
+ {k:'PT',n:'Platino',vd:200,ln:3,vb:20000,cap:8000,av:{p:8,n:3,mo:1000,tot:3000,uni:600},ld:{n:3,mo:334,tot:1000}},
+ {k:'DI',n:'Diamante',vd:200,ln:3,vb:45000,cap:18000,av:{p:13,n:4,mo:1500,tot:6000,uni:900},ld:{n:4,mo:500,tot:2000}},
+ {k:'DD',n:'Doble Diamante',vd:200,ln:3,vb:125000,cap:50000,av:{p:16,n:5,mo:2000,tot:10000,uni:1200},ld:{n:5,mo:667,tot:3333}},
+ {k:'TD',n:'Triple Diamante',vd:200,ln:3,vb:350000,cap:140000,av:{p:19,n:6,mo:3333,tot:20000,uni:1900},ld:{n:6,mo:1112,tot:6667}},
+ {k:'DC',n:'Diamante Corona',vd:200,ln:3,vb:1000000,cap:400000,av:{p:22,n:7,mo:4286,tot:30000,uni:2100},ld:{n:7,mo:1429,tot:10000}},
+ {k:'LG',n:'Legado',vd:200,ln:3,vb:2000000,cap:800000,av:{p:25,n:8,mo:5625,tot:45000,uni:3000},ld:{n:8,mo:1875,tot:15000}}
+];
+const UNITS=[{k:'K2',n:'Línea con Kit 200',vb:200,kit:true},{k:'K5',n:'Línea con Kit 500',vb:500,kit:true}];
+const RI=k=>R.findIndex(r=>r.k===k);
+const RK=k=>R.find(r=>r.k===k)||UNITS.find(u=>u.k===k);
+const TARGETS=R.filter(r=>r.vb);
+
+/* ===== Utilidades ===== */
+const $=id=>document.getElementById(id);
+const f=n=>Math.round(n||0).toLocaleString('es-MX');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const mkey=(y,m)=>y+'-'+String(m+1).padStart(2,'0');
+const parseKey=k=>{const [y,m]=k.split('-').map(Number);return {y,m:m-1};};
+const lastDay=(y,m)=>new Date(y,m+1,0).getDate();
+const closeOf=k=>{const {y,m}=parseKey(k);return new Date(y,m,lastDay(y,m),23,59,59);};
+const todayKey=()=>{const d=new Date();return mkey(d.getFullYear(),d.getMonth());};
+const monthLabel=k=>{const {y,m}=parseKey(k);return MES[m]+' '+y;};
+
+/* ===== Estado ===== */
+const LS='bl-planeador-v2';
+let S, VIEWK=todayKey();
+function newMonth(k,prev){
+  const t=prev?prev.target:'OR';
+  const M={target:t,L0:prev?Math.max(prev.L0,countActive(prev)):4,L:prev?prev.L:20,buf:10,fill:100,pr:null,pn:null,personal:0,lines:[],cand:{},checks:{},act:{inv:3,cl:3},log:{},kits:{k500:0,k200:0,kIni:0}};
+  if(prev&&prev.lines.length){M.lines=prev.lines.map(l=>({name:l.name,pts:0,soc:!!l.soc}));}
+  return M;
+}
+function defState(){return {v:2,updatedAt:0,settings:{aff:''},months:{}};}
+function migrateOld(st){
+  try{const r=localStorage.getItem('oro-nov26-v1');if(!r||st.months['2026-11'])return;const o=JSON.parse(r);
+    const M=newMonth('2026-11');M.personal=o.personal||0;
+    M.lines=(o.lines||[]).map(l=>({name:l.name,pts:l.pts||0,soc:!!l.be}));
+    (o.lines||[]).forEach((l,i)=>{if(o.be&&o.be[i])M.cand[i]=o.be[i];});
+    M.act={inv:(o.act&&o.act.inv)||3,cl:(o.act&&o.act.cl)||3};M.log=o.log||{};M.kits=o.kits||M.kits;M.pr='BE';M.pn=4;
+    st.months['2026-11']=M;}catch(e){}
+}
+function loadLocal(){try{const r=localStorage.getItem(LS);S=r?JSON.parse(r):defState();}catch(e){S=defState();}if(!S.months)S.months={};if(!S.settings)S.settings={aff:''};migrateOld(S);ensurePros();}
+function ensurePros(){if(!Array.isArray(S.pros))S.pros=[];while(S.pros.length<20)S.pros.push({name:'',phone:'',stage:'',note:'',date:'',time:'',sched:''});}
+function M(){if(!S.months[VIEWK]){const keys=Object.keys(S.months).filter(k=>k<VIEWK).sort();const prev=keys.length?S.months[keys[keys.length-1]]:null;S.months[VIEWK]=newMonth(VIEWK,prev);ensureLines(S.months[VIEWK]);}return S.months[VIEWK];}
+function ensureLines(m){const p=plan(m);while(m.lines.length<m.L){const i=m.lines.length;m.lines.push({name:i<m.L0?('Directo actual '+(i+1)):('Nueva línea '+(i-m.L0+1)),pts:0,soc:i<p.N});}}
+function countActive(m){return (m.lines||[]).filter(l=>(+l.pts||0)>=100).length;}
+
+/* ===== Almacenamiento local (cada quien en su celular) ===== */
+let docRef=null;
+function flush(){}
+function setSync(){}
+function renderWhere(){
+  const b=$('localBanner'),w=$('whereTxt');if(!b||!w)return;
+  const lb=S&&S.settings&&S.settings.lastBackup;const old=!lb||Date.now()-lb>7*864e5;
+  const hasData=S&&(Object.keys(S.months||{}).length>0||(S.pros||[]).some(p=>p.name));
+  b.style.display=(old&&hasData)?'flex':'none';
+  $('localBannerTxt').textContent=lb?'Tu último respaldo fue el '+new Date(lb).toLocaleDateString('es-MX',{day:'numeric',month:'short'})+'. Haz uno nuevo para no perder tu plan.':'Tus datos se guardan solo en este celular. Haz un respaldo para no perder tu plan.';
+  w.innerHTML='<span class="pill p-ok">📱 En tu celular</span> Tu plan se guarda en este dispositivo, sin cuentas ni contraseñas. Si cambias de celular o borras los datos del navegador, recupéralo con tu código de respaldo. Haz uno cada semana.';
+}
+function save(){S.updatedAt=Date.now();try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+/* --- Instalación como app --- */
+const IS_IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const IS_STANDALONE=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;renderInstall();});
+window.addEventListener('appinstalled',()=>{deferredPrompt=null;renderInstall();});
+function renderInstall(){const bar=$('instBar');if(!bar)return;let dis=0;try{dis=+localStorage.getItem('instDismiss')||0;}catch(_){}
+  if(IS_STANDALONE||Date.now()-dis<5*864e5){bar.classList.remove('on');return;}
+  if(IS_IOS){$('instTxt').innerHTML='📲 <b>Instala la app:</b> toca Compartir ⬆ en Safari y luego “Agregar a inicio”.';$('instBtn').style.display='none';bar.classList.add('on');return;}
+  if(deferredPrompt){$('instTxt').innerHTML='📲 <b>Instala el Planeador</b> en tu celular para abrirlo como app.';$('instBtn').style.display='inline-block';bar.classList.add('on');return;}
+  bar.classList.remove('on');}
+
+/* ===== Motor de planeación ===== */
+function options(m){
+  const T=RK(m.target),cap=T.cap,goal=Math.ceil(T.vb*(1+(+m.buf||0)/100));
+  const pers=Math.min(T.vd,cap),fill=Math.max(100,+m.fill||100),L=Math.max(1,+m.L||1);
+  const ti=RI(m.target);
+  const cands=[...UNITS,...R.slice(0,ti).filter(r=>r.vb&&r.vb<=cap)];
+  return cands.map(c=>{
+    const u=Math.min(c.vb,cap);
+    let N;
+    if(u<=fill){N=null;}
+    else{N=Math.max(1,Math.ceil((goal-pers-L*fill)/(u-fill)));}
+    if(N!==null&&N<1)N=1;
+    const nn=N===null?0:N;
+    const tot=nn*u+Math.max(0,L-nn)*fill+pers;
+    return {k:c.k,n:c.n,u,N,tot,okL:N!==null&&N<=L,kit:!!c.kit};
+  });
+}
+function recommend(m){
+  const ops=options(m).filter(o=>o.N!==null&&o.okL&&!o.kit);
+  const pool=ops.length?ops:options(m).filter(o=>o.N!==null&&o.okL);
+  if(!pool.length)return null;
+  pool.sort((a,b)=>(Math.abs(a.N-4)-Math.abs(b.N-4))||(b.u-a.u));
+  return pool[0];
+}
+function plan(m){
+  const T=RK(m.target),rec=recommend(m);
+  const pr=m.pr&&RK(m.pr)?m.pr:(rec?rec.k:'K5');
+  const P=RK(pr);const cap=T.cap;const u=Math.min(P.vb,cap);
+  let N=(m.pn!==null&&m.pn!==undefined&&m.pn!=='')?(+m.pn):(m.pr&&m.pr!==(rec&&rec.k)?(options(m).find(o=>o.k===pr)||{}).N||1:(rec?rec.N:1));
+  const L=Math.max(+m.L||1,N);const fill=Math.max(100,+m.fill||100);const pers=Math.min(T.vd,cap);
+  const tot=N*u+Math.max(0,L-N)*fill+pers;const goal=Math.ceil(T.vb*(1+(+m.buf||0)/100));
+  return {T,P,pr,N,u,L,fill,pers,tot,goal,rec,cap,custom:!!(m.pr||(m.pn!==null&&m.pn!==undefined&&m.pn!==''))};
+}
+function calc(m){
+  const T=RK(m.target),cap=T.cap;
+  let vb=Math.min(+m.personal||0,cap),vo=+m.personal||0,over=[];
+  m.lines.forEach((l,i)=>{const p=+l.pts||0;vo+=p;vb+=Math.min(p,cap);if(p>cap)over.push(esc(l.name||('Línea '+(i+1)))+' (+'+f(p-cap)+')');});
+  if((+m.personal||0)>cap)over.push('Tu volumen personal');
+  const act=countActive(m);
+  const socOk=m.lines.map((l,i)=>({l,i})).filter(x=>x.l.soc&&candOk(m,x.i)).length;
+  return {vb,vo,act,socOk,over};
+}
+function cand(m,i){return m.cand[i]||(m.cand[i]={pp:0,la:0,vb:0});}
+function candOk(m,i){const P=plan(m).P;const c=m.cand[i]||{};if(P.kit)return (+c.pp||0)>=P.vb;return (+c.pp||0)>=P.vd&&(+c.la||0)>=P.ln&&(+c.vb||0)>=P.vb;}
+
+/* ===== Tiempo ===== */
+function tick(){
+  const now=new Date(),close=closeOf(VIEWK),{y,m}=parseKey(VIEWK),start=new Date(y,m,1);
+  if(now>close){$('cdDays').textContent='Cerrado';$('cdLbl').textContent='este mes ya cerró';$('cdHM').textContent='';}
+  else if(now<start){const d=Math.ceil((start-now)/864e5);$('cdDays').textContent=d;$('cdLbl').textContent=d===1?'día para que inicie el mes':'días para que inicie el mes';$('cdHM').textContent='';}
+  else{const ms=close-now;const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),mi=Math.floor(ms%36e5/6e4);
+    $('cdDays').textContent=d;$('cdLbl').textContent=(d===1?'día':'días')+' para el cierre del '+lastDay(y,m)+' de '+MES[m];$('cdHM').textContent='+ '+h+' h '+mi+' min';}
+}
+function daysLeft(){const now=new Date(),close=closeOf(VIEWK),{y,m}=parseKey(VIEWK);if(now>close)return 0;const start=new Date(y,m,1);if(now<start)return lastDay(y,m);return Math.max(1,Math.ceil((close-now)/864e5));}
+function monthN(k){const a=S.settings.aff;if(!a)return null;const [ay,am]=a.split('-').map(Number);const {y,m}=parseKey(k);return (y-ay)*12+(m-(am-1))+1;}
+function addMonths(a,n){const [ay,am]=a.split('-').map(Number);const d=new Date(ay,am-1+n,1);return MES[d.getMonth()]+' '+d.getFullYear();}
+
+/* ===== Render ===== */
+function renderHeader(){const m=M(),p=plan(m);$('hRank').textContent=p.T.n.toUpperCase();
+  $('hSub').textContent=`De ${m.L0} a ${p.L} líneas directas activas · ${p.N} ${p.P.kit?p.P.n.replace('Línea','líneas'):'socios '+p.P.n} · ${f(p.T.vb)} pts de volumen balanceado`;
+  $('mName').textContent=monthLabel(VIEWK);tick();}
+
+function renderPlaneador(){
+  const m=M(),p=plan(m);
+  $('rankChips').innerHTML=TARGETS.map(r=>`<button data-rank="${r.k}" class="${r.k===m.target?'on':''}">${r.n}</button>`).join('');
+  const T=p.T;
+  $('rankReq').innerHTML=[['Volumen personal',f(T.vd)+' pts'],['Líneas activas',T.ln],['Volumen balanceado',f(T.vb)+' pts'],['Máximo por línea',f(T.cap)+' pts (40%)']].map(x=>`<div class="kpi"><div class="lbl">${x[0]}</div><div class="val" style="font-size:22px">${x[1]}</div></div>`).join('');
+  $('pL0').value=m.L0;$('pL').value=m.L;$('pBuf').value=m.buf;$('pFill').value=m.fill;
+  const ops=options(m);
+  $('pPR').innerHTML=ops.map(o=>`<option value="${o.k}" ${o.k===p.pr?'selected':''}>${o.n}${p.rec&&o.k===p.rec.k?' (sugerido)':''}</option>`).join('');
+  $('pPN').value=p.N;
+  const meets=p.tot>=T.vb;
+  $('pSugNote').innerHTML=p.rec?(p.custom&&!(p.pr===p.rec.k&&p.N===p.rec.N)?`<div class="warnbox">Ajuste manual. La sugerencia es <b>${p.rec.N} socios ${p.rec.n}</b>.</div>`:`<div class="okbox">Sugerencia: <b>${p.rec.N} ${p.rec.kit?p.rec.n.toLowerCase().replace('línea','líneas'):'socios '+p.rec.n}</b> más ${Math.max(0,p.L-p.rec.N)} líneas de apoyo.</div>`):'<div class="warnbox">Con esta meta de líneas no hay una combinación que alcance el volumen. Sube la meta de líneas directas.</div>';
+  $('optRows').innerHTML=ops.map(o=>{const isRec=p.rec&&o.k===p.rec.k;return `<tr class="${isRec?'rec':''}"><td>${o.n} ${isRec?'<span class="pill p-gold">sugerido</span>':''}${o.k===p.pr?' <span class="pill p-ok">en uso</span>':''}</td><td class="num">${o.N===null?'–':o.N}</td><td class="num">${f(o.u)}</td><td class="num">${o.N===null?'no alcanza':f(o.tot)}${o.N!==null&&!o.okL?' <span class="pill p-bad">más que tu meta de líneas</span>':''}</td><td>${o.N!==null?`<button class="btn ghost sm" data-use="${o.k}" data-n="${o.N}">Usar</button>`:''}</td></tr>`;}).join('');
+  const fx=formulaHTML(p);$('formula').innerHTML=fx;$('formula2').innerHTML=fx;
+  const margin=p.tot-T.vb;
+  $('formulaNote').innerHTML=(meets?`<div class="okbox">Te deja ${f(margin)} pts de colchón sobre los ${f(T.vb)}. Ninguna pierna pasa el tope de ${f(p.cap)}, así que todo el volumen cuenta.</div>`:`<div class="warnbox">Te faltan ${f(T.vb-p.tot)} pts para la meta. Sube el número de socios, su rango o tus líneas.</div>`)+(p.P.vb>p.cap?'<div class="warnbox">Ese rango de socio supera el tope por línea; solo cuenta '+f(p.cap)+' por pierna.</div>':'');
+}
+function formulaHTML(p){
+  const pn=p.P.kit?p.P.n.replace('Línea','Líneas'):'Socios '+p.P.n;
+  return `<div class="row"><span>${p.N} ${pn} × ${f(p.u)}</span><span>${f(p.N*p.u)}</span></div>
+  <div class="row"><span>${Math.max(0,p.L-p.N)} líneas de apoyo × ${f(p.fill)}</span><span>${f(Math.max(0,p.L-p.N)*p.fill)}</span></div>
+  <div class="row"><span>Tu volumen personal</span><span>${f(p.pers)}</span></div>
+  <div class="row tot"><span>Volumen balanceado proyectado</span><span>${f(p.tot)}</span></div>
+  <div class="row" style="color:var(--muted);font-size:13px"><span>Meta ${p.T.n}</span><span>${f(p.T.vb)}</span></div>`;
+}
+
+function cps(m,p){const {y,m:mo}=parseKey(VIEWK);const ld=lastDay(y,mo);const d=[8,15,22,ld];const fr=[.25,.5625,.8125,1],vf=[.2,.5,.8,1],sf=[0,0,.5,1];
+  return d.map((day,i)=>({i,day,dt:new Date(y,mo,day,23,59,59),dir:Math.round(m.L0+(p.L-m.L0)*fr[i]),vb:Math.round(p.T.vb*vf[i]/100)*100,soc:Math.ceil(p.N*sf[i])}));}
+
+function renderTablero(){
+  const m=M(),p=plan(m),c=calc(m),T=p.T;
+  $('kVB').textContent=f(c.vb);$('kVBm').textContent=`meta ${f(T.vb)} · ideal ${f(p.goal)}`;$('bVB').style.width=Math.min(100,c.vb/T.vb*100)+'%';
+  $('kLA').textContent=c.act;$('kLAm').textContent='meta del mes: '+p.L;$('bLA').style.width=Math.min(100,c.act/p.L*100)+'%';
+  $('kPRl').textContent=p.P.kit?'Líneas con kit':'Socios '+p.P.n;$('kPR').textContent=c.socOk;$('kPRm').textContent='meta del mes: '+p.N;$('bPR').style.width=Math.min(100,p.N?c.socOk/p.N*100:0)+'%';
+  const falta=Math.max(0,T.vb-c.vb);$('kFalta').textContent=f(falta);const d=daysLeft();
+  $('kRitmo').textContent=falta>0?('pts · ~'+f(falta/Math.max(1,d))+' por día'):'¡Volumen cubierto!';
+  $('kVB2').textContent=f(c.vb);$('kVO').textContent=f(c.vo);$('kVB2m').textContent='con tope de '+f(T.cap)+' por línea';
+  $('personalMeta').textContent=`Necesitas ${T.vd}. Cuenta como una línea más (tope ${f(T.cap)}).`;
+  $('reqTitle').textContent='Requisitos para calificar '+T.n.toUpperCase();
+  const rq=[[(+m.personal||0)>=T.vd,`${T.vd} pts de volumen personal`,f(m.personal)+' / '+T.vd],[c.act>=T.ln,`${T.ln} líneas activas (mínimo)`,c.act+' / '+T.ln],[c.vb>=T.vb,`${f(T.vb)} pts de volumen balanceado`,f(c.vb)+' / '+f(T.vb)],[c.over.length===0,`Ninguna línea aporta más de ${f(T.cap)} pts (40%)`,c.over.length?'revisar':'ok']];
+  $('reqList').innerHTML=rq.map((r,i)=>`<div class="req"><div class="dot ${r[0]?'ok':'no'}">${r[0]?'✓':i+1}</div><div class="t">${r[1]}</div><div class="v">${r[2]}</div></div>`).join('');
+  $('capWarn').innerHTML=c.over.length?`<div class="warnbox">Volumen por encima del tope de ${f(T.cap)} que no cuenta: ${c.over.join(', ')}. Desarrolla otras líneas en lugar de seguir cargando estas.</div>`:'';
+  $('cpPR').textContent=p.P.kit?'Líneas con kit':'Socios '+p.P.n;
+  const now=new Date();let cur=false;
+  $('checkpoints').innerHTML=cps(m,p).map(cp=>{const hit=c.act>=cp.dir&&c.vb>=cp.vb&&c.socOk>=cp.soc;let st;
+    if(hit)st='<span class="pill p-ok">Cumplido</span>';else if(now>cp.dt)st='<span class="pill p-bad">Atrasado</span>';else if(!cur){st='<span class="pill p-warn">En curso</span>';cur=true;}else st='<span class="pill p-off">Pendiente</span>';
+    return `<tr><td><b>Semana ${cp.i+1}</b> · ${cp.day} ${MES[parseKey(VIEWK).m].slice(0,3)}</td><td class="num">${cp.dir}</td><td class="num">${f(cp.vb)}${cp.i===3?' (ideal '+f(p.goal)+')':''}</td><td class="num">${cp.soc}</td><td>${st}</td></tr>`;}).join('');
+}
+
+function renderLines(){
+  const m=M(),T=RK(m.target);$('personal').value=m.personal||'';
+  const q=normName(LNQ);
+  const okL=(l)=>{const p=+l.pts||0;if(q&&!normName(l.name).includes(q))return false;if(LNF==='act')return p>=100;if(LNF==='inact')return p<100;if(LNF==='soc')return !!l.soc;if(LNF==='tope')return p>T.cap;return true;};
+  const shown=m.lines.map((l,i)=>({l,i})).filter(x=>okL(x.l));
+  const ln=$('lnFindNote');if(ln)ln.textContent=(q||LNF)?`Mostrando ${shown.length} de ${m.lines.length} líneas`:'';
+  $('lineRows').innerHTML=(shown.length?'':'<tr><td colspan="7" class="note">Ninguna línea coincide con la búsqueda o el filtro.</td></tr>')+shown.map(({l,i})=>{const p=+l.pts||0,act=p>=100;
+    return `<tr><td>${i+1}</td><td><input type="text" data-i="${i}" data-k="name" value="${esc(l.name)}"></td>
+    <td><input type="number" min="0" step="10" data-i="${i}" data-k="pts" value="${p||''}"></td>
+    <td data-c="act">${act?'<span class="pill p-ok">Activa</span>':'<span class="pill p-off">No</span>'}</td>
+    <td><label class="chk" style="padding:0"><input type="checkbox" data-i="${i}" data-k="soc" ${l.soc?'checked':''}><span>Socio</span></label></td>
+    <td class="num" data-c="cnt">${f(Math.min(p,T.cap))}${p>T.cap?' <span class="pill p-warn">tope</span>':''}</td>
+    <td><button class="btn ghost sm" data-del="${i}" title="Quitar">×</button></td></tr>`;}).join('');
+}
+
+function renderSocios(){
+  const m=M(),p=plan(m),P=p.P;
+  if(P.kit){$('sTitle').textContent='Qué necesita cada '+P.n.toLowerCase();$('sReq').innerHTML=`<div><span class="pill p-gold">${P.vb} pts</span> de compra al afiliarse</div><div><span class="pill p-gold">100 pts</span> para quedar activa</div><div></div>`;$('sNote').textContent='Con rangos bajos, el volumen sale de afiliar con kits más grandes.';}
+  else{$('sTitle').textContent='Qué necesita cada socio para ser '+P.n;
+    $('sReq').innerHTML=`<div><span class="pill p-gold">${P.vd} pts</span> de volumen personal</div><div><span class="pill p-gold">${P.ln} líneas activas</span> propias</div><div><span class="pill p-gold">${f(P.vb)} pts</span> balanceados, máx. ${f(P.cap)} por línea</div>`;
+    const ex=Math.round((P.vb-500)/P.ln/10)*10;
+    $('sNote').textContent=P.vb<=6000?`Ejemplo: su Kit 500 (500 pts) + ${P.ln} afiliados que aporten ~${f(ex)} pts cada uno = ${f(P.vb)}. Cada socio necesita afiliar ${P.ln}–${P.ln+1} personas en el mes.`:`Cada socio necesita su propia estructura de ${P.ln}+ líneas fuertes; planéalo con él en este mismo planeador.`;}
+  const cs=m.lines.map((l,i)=>({l,i})).filter(x=>x.l.soc);
+  $('beCards').innerHTML=cs.length?cs.map(({l,i})=>{const c=cand(m,i),ok=candOk(m,i),goal=P.kit?P.vb:P.vb,cur=P.kit?(+c.pp||0):(+c.vb||0);
+    return `<div class="be-card ${ok?'ok':''}" data-card="${i}"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b>${esc(l.name||'Línea '+(i+1))}</b><span class="pill ${ok?'p-ok':'p-warn'}">${ok?(P.kit?'Lista':P.n):'En proceso'}</span></div>
+    <div class="r"><div><label>Pts personales</label><input type="number" min="0" data-cd="${i}" data-k="pp" value="${c.pp||''}"></div><div><label>Líneas activas</label><input type="number" min="0" data-cd="${i}" data-k="la" value="${c.la||''}"></div><div><label>Vol. balanceado</label><input type="number" min="0" data-cd="${i}" data-k="vb" value="${c.vb||''}"></div></div>
+    <div class="bar"><i style="width:${Math.min(100,cur/goal*100)}%"></i></div>
+    <div class="note" style="margin-top:6px">${P.kit?f(c.pp||0)+' / '+P.vb+' pts':f(c.vb||0)+' / '+f(P.vb)+' · '+(+c.la||0)+'/'+P.ln+' líneas · '+(+c.pp||0)+'/'+P.vd+' pts'}</div></div>`;}).join(''):'<div class="note">Aún no hay socios marcados. Márcalos en “Mis líneas”.</div>';
+}
+
+function weekDefs(m,p){
+  const c=cps(m,p);const {y,m:mo}=parseKey(VIEWK);const ld=lastDay(y,mo);const ab=MES[mo];
+  const prev=[m.L0,c[0].dir,c[1].dir,c[2].dir];const d=c.map((x,i)=>Math.max(0,x.dir-prev[i]));
+  const PN=p.P.kit?p.P.n.toLowerCase():p.P.n;const who=p.P.kit?'mis nuevas líneas':'mis '+p.N+' candidatos';
+  const T=p.T;const nextPay=T.av?'Planeo el próximo mes: vuelvo a calificar '+T.n+' para seguir cobrando el bono acelerado':'Planeo el próximo mes y el siguiente rango';
+  return [
+   {t:'Arranque y candidatos',d:'1 – 8 '+ab,cp:c[0],acts:[`Sesión 1 a 1 con mis directos actuales: confirmo a ${p.N} candidatos a ${PN}`,'Cada candidato arma su lista de 50 nombres y su meta del mes','Armo mi lista de 100 prospectos y los clasifico (A/B/C)','Hago 2 presentaciones de oportunidad (Zoom o en vivo)',`Afilio ${d[0]} nuevos directos (total ${c[0].dir} líneas)`,'Cada candidato afilia su primera línea']},
+   {t:'Volumen de quincena',d:'9 – 15 '+ab,cp:c[1],acts:[`Hago mi compra personal de ${T.vd} pts`,`Afilio ${d[1]} nuevos directos (total ${c[1].dir} líneas)`,'Todo mi equipo compra al menos 100 pts antes del 15 (programa de lealtad)','Cada candidato llega a la mitad de su volumen','Presentación grupal de oportunidad con invitados de todo el equipo',`Reviso el viernes: ¿voy en ${f(c[1].vb)} pts?`,'A quien no quiera el negocio le ofrezco ser cliente preferente']},
+   {t:'Cerrar socios',d:'16 – 22 '+ab,cp:c[2],acts:[`Afilio ${d[2]} nuevos directos (total ${c[2].dir} líneas)`,p.P.kit?'Mis nuevas líneas hacen su compra':`Cada candidato completa sus ${p.P.ln} líneas activas`,'Hago presentaciones de apoyo para mis candidatos',`Al menos ${c[2].soc} candidatos llegan a ${f(p.P.vb)} pts`,`Reviso que ninguna línea pase de ${f(p.cap)} pts`,'Hago la lista de las líneas que siguen debajo de 100 pts']},
+   {t:'Cierre a '+T.n,d:'23 – '+ld+' '+ab,cp:c[3],acts:[`Afilio ${d[3]} nuevos directos (total ${p.L} líneas)`,'Llamo a cada línea debajo de 100 pts y cierro su compra',`${p.N} ${p.P.kit?'líneas con kit listas':'candidatos cierran '+PN}`,'Confirmo con la compañía la hora de cierre del mes',`Llego a ${f(p.goal)} pts balanceados (con colchón)`,nextPay]}
+  ];
+}
+function renderWeeks(){
+  const m=M(),p=plan(m);
+  $('weeks').innerHTML=weekDefs(m,p).map((w,wi)=>{const done=w.acts.filter((_,ai)=>m.checks[wi+'-'+ai]).length;
+    return `<div class="week"><div class="hd"><span class="num">SEMANA ${wi+1}</span><span class="note">${w.d}</span></div><h3>${w.t}</h3>
+    <div class="targets"><div><b>${w.cp.dir}</b><span>líneas directas</span></div><div><b>${f(w.cp.vb)}</b><span>pts balanceados</span></div></div>
+    <div>${w.acts.map((a,ai)=>{const k=wi+'-'+ai,c=!!m.checks[k];return `<label class="chk ${c?'done':''}"><input type="checkbox" data-chk="${k}" ${c?'checked':''}><span>${a}</span></label>`;}).join('')}</div>
+    <div class="note">${done} de ${w.acts.length} acciones</div></div>`;}).join('');
+}
+
+function actNums(m){const p=plan(m);const need=Math.max(0,p.L-m.L0);const pres=Math.ceil(need/((+m.act.cl||3)/10));const inv=Math.ceil(pres/((+m.act.inv||3)/10));return {need,pres,inv};}
+function renderAct(){
+  const m=M(),p=plan(m),a=actNums(m),days=daysLeft()||lastDay(parseKey(VIEWK).y,parseKey(VIEWK).m);
+  $('aNeed').textContent=a.need;$('aInv').value=m.act.inv;$('aCl').value=m.act.cl;$('aDays').textContent=days;
+  $('oInv').textContent=f(a.inv);$('oInvD').textContent='~'+(a.inv/days).toFixed(1)+' por día';
+  $('oPre').textContent=f(a.pres);$('oPreD').textContent='~'+(a.pres/days).toFixed(1)+' por día';$('oSeg').textContent=f(a.pres*2);
+  $('aTeam').textContent=p.P.kit?'Esto es solo tu frente personal.':`Esto es solo tu frente personal. Tus ${p.N} candidatos a ${p.P.n} necesitan su propia actividad: unas ${p.P.ln}–${p.P.ln+1} afiliaciones cada uno.`;
+  const {y,m:mo}=parseKey(VIEWK),ld=lastDay(y,mo),rows=[];
+  for(let d=1;d<=ld;d++){const dn=new Date(y,mo,d).toLocaleDateString('es-MX',{weekday:'short'});const L=m.log[d]||[0,0,0,0];
+    rows.push(`<tr><td>${dn} ${d}</td>${L.map((v,j)=>`<td><input type="number" min="0" data-log="${d}" data-j="${j}" value="${v||''}"></td>`).join('')}</tr>`);}
+  $('logRows').innerHTML=rows.join('');renderLogTot();
+}
+function renderLogTot(){const m=M(),a=actNums(m),tot=[0,0,0,0];Object.values(m.log).forEach(L=>L.forEach((v,j)=>tot[j]+=(+v||0)));
+  const goal=[a.inv,a.pres,a.pres*2,a.need];$('logTot').innerHTML='<td><b>Total</b></td>'+tot.map((v,j)=>`<td class="num"><b>${v}</b> / ${goal[j]}</td>`).join('');}
+
+function renderBonos(){
+  const m=M(),p=plan(m),T=p.T,n=monthN(VIEWK),aff=S.settings.aff;
+  $('affDate').value=aff||'';
+  $('affNote').textContent=aff?(n<1?'El mes planeado es anterior a tu afiliación.':`En ${monthLabel(VIEWK)} estás en tu mes ${n} desde la afiliación.`):'Captúrala para saber qué bonos acelerados siguen abiertos.';
+  let usd=0;
+  // Avance
+  if(T.av){const a=T.av;$('bAvTitle').textContent='Bono Avance de Rango · '+T.n;
+    if(n===null){$('bAvUSD').textContent=f(a.tot)+' USD';$('bAvMeta').textContent='si calificas en periodo acelerado (captura tu fecha)';$('bAvBody').innerHTML=avTable(a)+'<div class="warnbox">Captura tu fecha de afiliación para confirmar si aplica el pago acelerado.</div>';usd+=a.tot;}
+    else if(n<=a.p){$('bAvUSD').textContent=f(a.tot)+' USD';$('bAvMeta').textContent=`${a.n} pagos de ${f(a.mo)} USD`;
+      $('bAvBody').innerHTML=avTable(a)+`<div class="okbox">Calificando en ${monthLabel(VIEWK)} (mes ${n} de ${a.p}) entras en pago acelerado. Cobras ${f(a.mo)} USD por cada mes que sigas calificando ${T.n}, hasta ${a.n} pagos.</div>`;usd+=a.tot;}
+    else{$('bAvUSD').textContent=f(a.uni)+' USD';$('bAvMeta').textContent='pago único (fuera del periodo acelerado)';$('bAvBody').innerHTML=avTable(a)+`<div class="warnbox">Tu periodo acelerado para ${T.n} cerró en ${addMonths(aff,a.p-1)}. Si lo calificas por primera vez, recibes un pago único de ${f(a.uni)} USD.</div>`;usd+=a.uni;}
+  }else{$('bAvTitle').textContent='Bono Avance de Rango';$('bAvUSD').textContent='–';$('bAvMeta').textContent='aplica de Oro en adelante';$('bAvBody').innerHTML='<p class="note">Este bono empieza en Oro. Para '+T.n+' cuenta el Bono Impulso.</p>';}
+  // Lideres
+  const P=p.P;
+  if(P.ld){const tot=p.N*P.ld.tot;usd+=tot;
+    $('bLdBody').innerHTML=`<div class="formula"><div class="row"><span>${p.N} socios ${P.n} × ${f(P.ld.tot)} USD</span><span>${f(tot)} USD</span></div><div class="row" style="color:var(--muted);font-size:13px"><span>${P.ld.n} pagos de ${f(P.ld.mo)} USD por socio</span><span></span></div></div><p class="note">Aplica cuando cada socio califica ${P.n} dentro de su propio periodo acelerado (${P.av.p} meses desde su afiliación) y tú tienes su mismo rango o uno superior.</p>`;}
+  else{const ex=R.filter(r=>r.ld&&RI(r.k)<RI(T.k));
+    $('bLdBody').innerHTML=`<p class="note" style="margin-top:0">Este bono se paga cuando tus socios califican Oro o superior. Con socios ${P.kit?'de kit':P.n} todavía no aplica.</p>`+(ex.length?`<table><thead><tr><th>Si tus socios llegan a</th><th class="num">Por socio</th></tr></thead><tbody>${ex.map(r=>`<tr><td>${r.n}</td><td class="num">${f(r.ld.tot)} USD</td></tr>`).join('')}</tbody></table>`:'');}
+  // Impulso (acumulado: todos los rangos alcanzados en el mes, cada uno con su ventana)
+  const imp=R.filter(r=>r.imp);const ti=RI(T.k);
+  const reached=imp.filter(r=>RI(r.k)<=ti);
+  const pays=r=>RI(r.k)<=ti&&(n===null||(n>=1&&n<=r.imp.m));
+  const impSum=imp.filter(pays).reduce((a,r)=>a+r.imp.usd,0);
+  const top=reached.length?reached[reached.length-1]:null;
+  $('bImBody').innerHTML=`<p class="note" style="margin-top:0">Se cobra la suma de todos los rangos que alcanzas en el mes, hasta el más alto, siempre que la ventana de cada rango siga abierta ese mes.</p>
+  <table><thead><tr><th>Rango</th><th class="num">Por mes</th><th>Meses</th><th>Ventana</th><th class="num">Este mes</th></tr></thead><tbody>${imp.map(r=>{
+    let st='–';if(n!==null){st=n>=1&&n<=r.imp.m?`<span class="pill p-ok">Hasta ${addMonths(aff,r.imp.m-1).replace(/^(\w{3})\w*/,'$1')}</span>`:'<span class="pill p-off">Cerrada</span>';}
+    const inc=pays(r),reach=RI(r.k)<=ti;
+    const cell=inc?`<b>${r.imp.usd} USD</b>`:(reach?'<span class="note">cerrada</span>':'<span class="note">no alcanzado</span>');
+    return `<tr${inc?' class="rec"':''}><td>${r.n}</td><td class="num" style="white-space:nowrap">${r.imp.usd} USD</td><td style="white-space:nowrap">1–${r.imp.m}</td><td>${st}</td><td class="num" style="white-space:nowrap">${cell}</td></tr>`;}).join('')}</tbody>
+  <tfoot><tr><td colspan="4"><b>Total Bono Impulso del mes</b></td><td class="num"><b style="color:var(--gold2)">${f(impSum)} USD</b></td></tr></tfoot></table>`+
+  (top?(impSum>0?`<div class="okbox">Calificando ${T.n} en ${monthLabel(VIEWK)} acumulas ${f(impSum)} USD de Bono Impulso${top.k!==T.k?' (de Bronce a '+top.n+')':''}.${n===null?' Captura tu fecha de afiliación para confirmar qué ventanas siguen abiertas.':''}</div>`:`<div class="warnbox">Las ventanas del Bono Impulso de los rangos que alcanzas ya cerraron en ${monthLabel(VIEWK)}.</div>`):'')+
+  `<p class="note" style="margin-bottom:0">Tus socios ${P.kit?'':P.n+' '}también pueden ganarlo si califican dentro de sus primeros meses: es un buen argumento para motivarlos.</p>`;
+  usd+=impSum;
+  // Inicio rapido
+  const k=m.kits;$('k500').value=k.k500||'';$('k200').value=k.k200||'';$('kIni').value=k.kIni||'';renderFR();
+  $('bTotUSD').textContent=f(usd)+' USD';$('bTotMXN').textContent='Avance + Desarrollo de Líderes + Impulso del mes';
+  // tabla acelerado
+  $('accRows').innerHTML=R.filter(r=>r.av).map(r=>{let lim='–',st='<span class="pill p-off">Captura tu fecha</span>';
+    if(aff){lim=addMonths(aff,r.av.p-1);st=n!==null&&n<=r.av.p?`<span class="pill p-ok">Abierto · quedan ${r.av.p-n+1} meses</span>`:'<span class="pill p-off">Cerrado → pago único</span>';}
+    return `<tr${r.k===T.k?' class="rec"':''}><td>${r.n}</td><td class="num">${r.av.p} meses</td><td style="text-transform:capitalize">${lim}</td><td class="num">${r.av.n} × ${f(r.av.mo)} = ${f(r.av.tot)} USD</td><td class="num">${f(r.av.uni)} USD</td><td>${st}</td></tr>`;}).join('');
+}
+function avTable(a){return `<div class="formula"><div class="row"><span>Pago acelerado</span><span>${a.n} × ${f(a.mo)} = ${f(a.tot)} USD</span></div><div class="row"><span>Periodo para calificarlo</span><span>${a.p} meses</span></div><div class="row"><span>Pago único (fuera del periodo)</span><span>${f(a.uni)} USD</span></div></div>`;}
+function renderFR(){const k=M().kits,a=(k.k500||0)*3000,b=(k.k200||0)*1200,c=(k.kIni||0)*100;$('s500').textContent='$'+f(a);$('s200').textContent='$'+f(b);$('sIni').textContent='$'+f(c);$('sFR').textContent='$'+f(a+b+c);}
+
+function renderBkLast(){const lb=S.settings&&S.settings.lastBackup;$('bkLast').textContent=lb?'Último respaldo generado: '+new Date(lb).toLocaleString('es-MX',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Aún no has generado un respaldo.';}
+/* ===== Prospectos ===== */
+const STAGES=[['','Sin etapa'],['inv','Invitado'],['pre','Vio presentación'],['seg','En seguimiento'],['afi','Afiliado'],['cli','Cliente preferente'],['no','No interesado']];
+let PRF='all',PRQ='',PRSTG='',LNQ='',LNF='';
+function prWhen(p){if(!p.date)return null;const [y,mo,d]=p.date.split('-').map(Number);const [h,mi]=(p.time||'09:00').split(':').map(Number);return new Date(y,mo-1,d,h,mi);}
+function prStatus(p){const w=prWhen(p);if(!p.name||!w)return {k:'none'};if(p.stage==='afi'||p.stage==='no')return {k:'closed',w};const now=new Date();
+  if(w<now)return {k:'due',w};const t=new Date();if(w.toDateString()===t.toDateString())return {k:'today',w};return {k:'next',w};}
+function waLink(p,phone){let d=(phone||'').replace(/\D/g,'');if(!d)return '';if(d.length===10)d='52'+d;const msg=`Hola ${p.name.split(' ')[0]||''}, ¿cómo estás?`;return 'https://wa.me/'+d+'?text='+encodeURIComponent(msg);}
+function pad(n){return String(n).padStart(2,'0');}
+function gfmt(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';}
+function calLink(p){const w=prWhen(p);if(!p.name||!w)return '';const e=new Date(w.getTime()+30*60000);const st=(STAGES.find(s=>s[0]===p.stage)||STAGES[0])[1];
+  const wa=waLink(p,p.phone);const det=[`Seguimiento a ${p.name}`,p.stage?`Etapa: ${st}`:'',p.note?`Nota: ${p.note}`:'',p.phone?`Teléfono: ${p.phone}`:'',wa?`WhatsApp: ${wa}`:'','— Planeador makers.'].filter(Boolean).join('\n');
+  let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(_){}
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Seguimiento: '+p.name)+'&dates='+gfmt(w)+'/'+gfmt(e)+'&details='+encodeURIComponent(det)+(tz?'&ctz='+encodeURIComponent(tz):'');}
+function fmtWhen(w){return w.toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'})+' · '+w.toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'});}
+function prPill(p){const s=prStatus(p);
+  if(s.k==='due')return `<span class="pill p-bad">Vencido · ${fmtWhen(s.w)}</span>`;
+  if(s.k==='today')return `<span class="pill p-warn">Hoy · ${s.w.toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'})}</span>`;
+  if(s.k==='next')return `<span class="pill p-ok">${fmtWhen(s.w)}</span>`;
+  if(s.k==='closed')return `<span class="pill p-off">${p.stage==='afi'?'Afiliado':'Cerrado'}</span>`;
+  return p.name?'<span class="pill p-off">Sin fecha</span>':'';}
+function prSchedNote(p){if(!p.sched)return '';const cur=p.date+' '+(p.time||'');return p.sched===cur?'<span class="note">✓ Agendado</span>':'<span class="note" style="color:#ffb066">Cambiaste la fecha: vuelve a agendar</span>';}
+function prCounts(){const c={due:0,today:0,next:0,none:0,all:0};S.pros.forEach(p=>{if(!p.name)return;c.all++;const k=prStatus(p).k;if(c[k]!==undefined)c[k]++;});return c;}
+function renderProsSum(){const c=prCounts();const pc=$('prCount');if(pc)pc.textContent=c.all+' prospectos en tu lista · '+S.pros.length+' espacios';
+  const items=[['all','Todos',c.all],['due','Vencidos',c.due],['today','Hoy',c.today],['next','Próximos',c.next],['none','Sin fecha',c.none]];
+  $('prSum').innerHTML=items.map(i=>`<button data-prf="${i[0]}" class="${PRF===i[0]?'on':''}">${i[1]}<b>${i[2]}</b></button>`).join('');
+  const nb=$('navDue');if(c.due+c.today>0){nb.style.display='inline-block';nb.textContent=c.due+c.today;nb.style.background=c.due?'#ff3d3d':'#ff6a00';}else nb.style.display='none';}
+function prRowState(i){const p=S.pros[i],el=document.querySelector(`.pr[data-pr="${i}"]`);if(!el)return;const k=prStatus(p).k;
+  el.classList.toggle('due',k==='due');el.classList.toggle('today',k==='today');
+  el.querySelector('[data-c=pill]').innerHTML=prPill(p);el.querySelector('[data-c=sched]').innerHTML=prSchedNote(p);
+  const cl=calLink(p),ca=el.querySelector('a.cal');ca.href=cl||'#';ca.classList.toggle('off',!cl);
+  const wl=waLink(p,p.phone),wa=el.querySelector('a.wa');wa.href=wl||'#';wa.classList.toggle('off',!wl);}
+function renderPros(){ensurePros();renderProsSum();
+  const q=normName(PRQ),qd=PRQ.replace(/\D/g,''),narrowed=!!(q||PRSTG);
+  const stOk=p=>!PRSTG||(PRSTG==='*'?['inv','pre','seg'].includes(p.stage):PRSTG==='-'?!p.stage:p.stage===PRSTG);
+  const qOk=p=>!q||normName(p.name).includes(q)||(qd.length>=3&&(p.phone||'').replace(/\D/g,'').includes(qd));
+  const vis=S.pros.map((p,i)=>({p,i})).filter(({p})=>(PRF==='all'||(p.name&&prStatus(p).k===PRF))&&(!narrowed||(p.name&&stOk(p)&&qOk(p))));
+  const fn=$('prFindNote');if(fn)fn.textContent=narrowed?`Mostrando ${vis.length} de ${S.pros.filter(p=>p.name).length} prospectos`+(q?` · búsqueda “${PRQ.trim()}”`:'')+(PRSTG==='*'?' · De interés = Invitado, Vio presentación y En seguimiento':''):'';
+  $('prList').innerHTML=vis.length?vis.map(({p,i})=>{const k=prStatus(p).k;return `<div class="pr ${k==='due'?'due':''} ${k==='today'?'today':''}" data-pr="${i}">
+    <div class="idx">${i+1}</div>
+    <div><label>Nombre</label><input type="text" data-pf="name" data-pi="${i}" value="${esc(p.name)}" placeholder="Nombre del prospecto"><div data-c="dup"></div>
+      <label style="margin-top:8px">Teléfono / WhatsApp</label><input type="text" inputmode="tel" data-pf="phone" data-pi="${i}" value="${esc(p.phone)}" placeholder="10 dígitos o con lada"></div>
+    <div class="c3"><label>Etapa</label><select data-pf="stage" data-pi="${i}">${STAGES.map(s=>`<option value="${s[0]}" ${p.stage===s[0]?'selected':''}>${s[1]}</option>`).join('')}</select>
+      <label style="margin-top:8px">Nota</label><textarea data-pf="note" data-pi="${i}" placeholder="Qué le interesa, qué quedamos…">${esc(p.note)}</textarea></div>
+    <div class="c4"><label>Seguimiento</label><div class="row2"><input type="date" data-pf="date" data-pi="${i}" value="${p.date||''}"><input type="time" data-pf="time" data-pi="${i}" value="${p.time||''}" style="max-width:120px"></div>
+      <div style="margin-top:8px" data-c="pill">${prPill(p)}</div></div>
+    <div class="acts"><a class="lnk cal ${calLink(p)?'':'off'}" data-cal="${i}" href="${calLink(p)||'#'}" target="_blank" rel="noopener">📅 Agendar en Google Calendar</a>
+      <a class="lnk wa ${waLink(p,p.phone)?'':'off'}" href="${waLink(p,p.phone)||'#'}" target="_blank" rel="noopener">WhatsApp</a>
+      <span data-c="sched">${prSchedNote(p)}</span>
+      <button class="btn ghost sm" data-prclear="${i}" style="margin-left:auto">Vaciar espacio</button></div>
+  </div>`;}).join(''):'<div class="card note">No hay prospectos con ese filtro o búsqueda.</div>';$('prAdd').style.display=(PRF==='all'&&!narrowed)?'block':'none';renderDups();}
+function normName(n){return (n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();}
+function dupMap(){const g={};S.pros.forEach((p,i)=>{const k=normName(p.name);if(!k)return;(g[k]=g[k]||[]).push(i);});const m={};Object.values(g).forEach(a=>{if(a.length>1)a.forEach(i=>m[i]=a.filter(j=>j!==i));});return {m,groups:Object.values(g).filter(a=>a.length>1)};}
+function renderDups(){const {m,groups}=dupMap();
+  document.querySelectorAll('.pr[data-pr]').forEach(el=>{const i=+el.dataset.pr,slot=el.querySelector('[data-c=dup]');if(!slot)return;const o=m[i];
+    slot.innerHTML=o?`<div class="dupmsg">⚠ Este nombre ya está en ${o.length>1?'los espacios':'el espacio'} ${o.map(j=>'#'+(j+1)).join(', ')}</div>`:'';el.classList.toggle('dup',!!o);});
+  $('prDupBanner').innerHTML=groups.length?`<div class="warnbox" style="margin:0 0 12px">⚠ Tienes nombres repetidos en tu lista: ${groups.map(a=>`<b>${esc(S.pros[a[0]].name.trim())}</b> (espacios ${a.map(j=>'#'+(j+1)).join(', ')})`).join(' · ')}. Revisa si es la misma persona para no darle doble seguimiento.</div>`:'';}
+function renderAll(){renderPros();renderBkLast();renderWhere();renderHeader();renderPlaneador();renderTablero();renderLines();renderSocios();renderWeeks();renderAct();renderBonos();}
+function renderPlanDeps(){renderHeader();renderPlaneador();renderTablero();renderSocios();renderWeeks();renderAct();renderBonos();}
+
+/* ===== Eventos ===== */
+document.addEventListener('input',e=>{
+  const t=e.target,m=M();
+  if(t.id==='prQ'){PRQ=t.value;renderPros();return;}
+  if(t.id==='lnQ'){LNQ=t.value;renderLines();return;}
+  if(t.dataset.pf){const i=+t.dataset.pi;S.pros[i][t.dataset.pf]=t.value;save();prRowState(i);renderProsSum();if(t.dataset.pf==='name')renderDups();return;}
+  if(t.id==='personal'){m.personal=+t.value||0;save();renderTablero();return;}
+  if(['pL0','pL','pBuf','pFill'].includes(t.id)){const map={pL0:'L0',pL:'L',pBuf:'buf',pFill:'fill'};m[map[t.id]]=Math.max(0,+t.value||0);if(t.id==='pL'&&m.L>0){ensureLines(m);renderLines();}save();keepFocus(t.id,renderPlanDeps);return;}
+  if(t.id==='pPN'){m.pn=t.value===''?null:Math.max(0,+t.value);if(!m.pr)m.pr=plan(m).pr;save();keepFocus('pPN',renderPlanDeps);return;}
+  if(t.dataset.k&&t.dataset.i!==undefined&&t.type!=='checkbox'){const l=m.lines[+t.dataset.i];l[t.dataset.k]=t.type==='number'?(+t.value||0):t.value;save();renderTablero();
+    if(t.dataset.k==='pts'){const row=t.closest('tr'),p=+t.value||0,T=RK(m.target);row.querySelector('[data-c=act]').innerHTML=p>=100?'<span class="pill p-ok">Activa</span>':'<span class="pill p-off">No</span>';row.querySelector('[data-c=cnt]').innerHTML=f(Math.min(p,T.cap))+(p>T.cap?' <span class="pill p-warn">tope</span>':'');}
+    else renderSocios();return;}
+  if(t.dataset.cd!==undefined){cand(m,+t.dataset.cd)[t.dataset.k]=+t.value||0;save();renderTablero();keepFocus(null,renderSocios,t);return;}
+  if(t.id==='aInv'||t.id==='aCl'){m.act[t.id==='aInv'?'inv':'cl']=Math.min(10,Math.max(1,+t.value||1));save();keepFocus(t.id,renderAct);return;}
+  if(t.dataset.log){const d=t.dataset.log;m.log[d]=m.log[d]||[0,0,0,0];m.log[d][+t.dataset.j]=+t.value||0;save();renderLogTot();return;}
+  if(['k500','k200','kIni'].includes(t.id)){m.kits[t.id]=+t.value||0;save();renderFR();return;}
+});
+function keepFocus(id,fn,el){const sel=el?`[data-cd="${el.dataset.cd}"][data-k="${el.dataset.k}"]`:'#'+id;fn();const n=document.querySelector(sel);if(n){n.focus();try{n.setSelectionRange(n.value.length,n.value.length);}catch(_){}}}
+document.addEventListener('change',e=>{
+  const t=e.target,m=M();
+  if(t.id==='prStage'){PRSTG=t.value;renderPros();return;}
+  if(t.id==='lnF'){LNF=t.value;renderLines();return;}
+  if(t.id==='pPR'){m.pr=t.value;m.pn=null;const o=options(m).find(o=>o.k===t.value);if(o&&o.N!==null)m.pn=o.N;save();renderPlanDeps();return;}
+  if(t.type==='checkbox'&&t.dataset.k==='soc'){m.lines[+t.dataset.i].soc=t.checked;save();renderSocios();renderTablero();return;}
+  if(t.dataset.chk){m.checks[t.dataset.chk]=t.checked;save();renderWeeks();return;}
+  if(t.id==='affDate'){S.settings.aff=t.value;save();renderBonos();return;}
+  if(t.dataset.pf){const i=+t.dataset.pi;S.pros[i][t.dataset.pf]=t.value;if(t.dataset.pf==='date'&&t.value&&!S.pros[i].time){S.pros[i].time='10:00';const ti=document.querySelector(`[data-pf=time][data-pi="${i}"]`);if(ti)ti.value='10:00';}save();prRowState(i);renderProsSum();return;}
+});
+document.addEventListener('click',e=>{
+  const ca=e.target.closest('a[data-cal]');if(ca){if(ca.classList.contains('off')){e.preventDefault();return;}const p=S.pros[+ca.dataset.cal];p.sched=p.date+' '+(p.time||'');save();prRowState(+ca.dataset.cal);return;}
+  const t=e.target.closest('button');if(!t)return;
+  if(t.id==='instBtn'){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.finally(()=>{deferredPrompt=null;renderInstall();});}return;}
+  if(t.id==='instX'){try{localStorage.setItem('instDismiss',Date.now());}catch(_){}renderInstall();return;}const m=M();
+  if(t.dataset.prf){PRF=t.dataset.prf;renderPros();return;}
+  if(t.id==='prAdd'){S.pros.push({name:'',phone:'',stage:'',note:'',date:'',time:'',sched:''});save();renderPros();const n=document.querySelector(`[data-pf=name][data-pi="${S.pros.length-1}"]`);if(n){n.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>n.focus(),350);}return;}
+  if(t.dataset.prclear!==undefined){const i=+t.dataset.prclear;if(t.dataset.arm){S.pros.splice(i,1);ensurePros();save();renderPros();}else{t.dataset.arm=1;t.textContent='¿Vaciar? Toca otra vez';setTimeout(()=>{if(t.isConnected){t.textContent='Vaciar espacio';delete t.dataset.arm;}},3000);}return;}
+  if(t.dataset.rank){m.target=t.dataset.rank;m.pr=null;m.pn=null;save();renderAll();return;}
+  if(t.dataset.use){m.pr=t.dataset.use;m.pn=+t.dataset.n;save();renderPlanDeps();return;}
+  if(t.id==='pUseSug'){m.pr=null;m.pn=null;save();renderPlanDeps();return;}
+  if(t.dataset.del!==undefined){m.lines.splice(+t.dataset.del,1);const nc={};Object.keys(m.cand).forEach(k=>{const i=+k,d=+t.dataset.del;if(i<d)nc[i]=m.cand[k];else if(i>d)nc[i-1]=m.cand[k];});m.cand=nc;save();renderAll();return;}
+  if(t.id==='addLine'){m.lines.push({name:'Nueva línea',pts:0,soc:false});save();renderLines();renderTablero();return;}
+  if(t.id==='resetMonth'){if(t.dataset.arm){delete S.months[VIEWK];save();renderAll();t.textContent='Reiniciar este mes';delete t.dataset.arm;}else{t.dataset.arm=1;t.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{t.textContent='Reiniciar este mes';delete t.dataset.arm;},3000);}return;}
+  if(t.id==='clearLog'){m.log={};save();renderAct();return;}
+  if(t.dataset.goto){showView(t.dataset.goto);try{history.replaceState(null,'','#'+t.dataset.goto);}catch(_){}window.scrollTo(0,0);return;}
+  if(t.id==='bkMake'){S.settings.lastBackup=Date.now();save();const code='BLPR1:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));const o=$('bkOut');o.value=code;o.style.display='block';$('bkCopy').style.display='inline-block';$('bkMsg').textContent='Código listo ('+Math.round(code.length/1024)+' KB).';o.focus();o.select();renderBkLast();renderWhere();return;}
+  if(t.id==='bkCopy'){const o=$('bkOut');const done=()=>{$('bkMsg').textContent='✓ Copiado. Guárdalo en un lugar seguro.';};
+    try{navigator.clipboard.writeText(o.value).then(done,()=>{o.focus();o.select();$('bkMsg').textContent='Selecciona el código y cópialo manualmente.';});}catch(_){o.focus();o.select();$('bkMsg').textContent='Selecciona el código y cópialo manualmente.';}return;}
+  if(t.id==='bkLoad'){const raw=($('bkIn').value||'').trim();const msg=$('bkInMsg');
+    try{if(!raw.startsWith('BLPR1:'))throw 0;const d=JSON.parse(decodeURIComponent(escape(atob(raw.slice(6)))));if(!d||typeof d.months!=='object')throw 0;
+      if(!t.dataset.arm){t.dataset.arm=1;t.textContent='¿Reemplazar mis datos? Toca otra vez';setTimeout(()=>{t.textContent='Restaurar';delete t.dataset.arm;},4000);return;}
+      delete t.dataset.arm;t.textContent='Restaurar';S=d;if(!S.settings)S.settings={aff:''};save();if(docRef)flush();$('bkIn').value='';VIEWK=todayKey();renderAll();msg.textContent='✓ Plan restaurado.';}
+    catch(e){msg.textContent='Ese código no es válido. Copia el código completo, empieza con BLPR1:';}return;}
+  if(t.id==='mPrev'||t.id==='mNext'){const {y,m:mo}=parseKey(VIEWK);const d=new Date(y,mo+(t.id==='mNext'?1:-1),1);VIEWK=mkey(d.getFullYear(),d.getMonth());renderAll();return;}
+  if(t.id==='mToday'){VIEWK=todayKey();renderAll();return;}
+  if(t.closest('#nav')&&t.dataset.v){showView(t.dataset.v);try{history.replaceState(null,'','#'+t.dataset.v);}catch(_){}}
+});
+function showView(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));}
+function fromHash(){const h=(location.hash||'').slice(1);if(document.querySelector('#nav button[data-v="'+h+'"]'))showView(h);}
+
+/* ===== Arranque ===== */
+loadLocal();renderAll();fromHash();window.addEventListener('hashchange',fromHash);
+let lastToday=todayKey();
+setInterval(()=>{tick();renderProsSum();S.pros.forEach((_,i)=>prRowState(i));const tk=todayKey();if(tk!==lastToday){if(VIEWK===lastToday)VIEWK=tk;lastToday=tk;renderAll();}},15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();renderTablero();}});
+renderInstall();renderWhere();
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(_){}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+</script>
+</body>
+</html>
