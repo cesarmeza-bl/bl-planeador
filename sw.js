@@ -1,9 +1,9 @@
-// Planeador de Rango makers. — service worker: funciona sin internet y se actualiza solo
-const VERSION = "planeador-2026-12-08-1";
+// Ruta Diamante — service worker: funciona sin internet y se actualiza solo
+const VERSION = "ruta-diamante-2026-12-08-1";
 const CORE = [
   "./", "index.html", "manifest.webmanifest", "og-image.jpg",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
-  "icons/favicon-32.png", "icons/favicon-64.png", "icons/logo-white.png"
+  "icons/favicon-32.png", "icons/favicon-64.png", "icons/diamond.png", "icons/wordmark.png"
 ];
 
 self.addEventListener("install", e => {

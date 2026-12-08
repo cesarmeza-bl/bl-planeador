@@ -1,12 +1,12 @@
-# Planeador de Rango · makers.
+# Ruta Diamante · Planeador de Rango
 
-App web instalable para el equipo makers. (Bodylogic): planeación de rango y metas de ingreso, tablero, socios a formar, plan semanal, actividad diaria, seguimiento a prospectos y bonos acelerados.
+App web instalable para la comunidad Elite Diamonds Pro (Bodylogic): planeación de rango y metas de ingreso, tablero, socios a formar, plan semanal, actividad diaria, seguimiento a prospectos y bonos acelerados.
 
 **Elite Diamonds Pro By César Meza** · Publicada en https://planeador.somosabundancia.com
 
 ## Cómo funciona
 - Sitio estático (sin servidor): `index.html` contiene toda la app.
-- `manifest.webmanifest` + `icons/` permiten instalarla en la pantalla de inicio con el ícono de makers.
+- `manifest.webmanifest` + `icons/` permiten instalarla en la pantalla de inicio con el ícono de Ruta Diamante.
 - `sw.js` la hace funcionar sin internet y descarga las actualizaciones automáticamente.
 - Los datos de cada persona se guardan solo en su propio dispositivo. La pestaña Respaldo genera un código para pasarlos a otro celular (el mismo código de la versión en Claude).
 - `og-image.jpg` es la miniatura que aparece al compartir el link.
