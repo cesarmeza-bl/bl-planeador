@@ -1,9 +1,9 @@
 // Ruta Diamante — service worker: funciona sin internet y se actualiza solo
-const VERSION = "ruta-diamante-2026-12-08-1";
+const VERSION = "ruta-diamante-2026-12-08-2";
 const CORE = [
-  "./", "index.html", "manifest.webmanifest", "og-image.jpg",
-  "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
-  "icons/favicon-32.png", "icons/favicon-64.png", "icons/diamond.png", "icons/wordmark.png"
+  "./", "index.html", "manifest.webmanifest", "favicon.ico",
+  "icons/rd-icon-192.png", "icons/rd-icon-512.png", "icons/rd-apple-touch-icon.png",
+  "icons/rd-favicon-32.png", "icons/rd-favicon-64.png", "icons/rd-diamond.png", "icons/rd-wordmark.png"
 ];
 
 self.addEventListener("install", e => {
@@ -38,6 +38,15 @@ self.addEventListener("fetch", e => {
         const net = fetch(req).then(r => { if (r.ok || r.type === "opaque") c.put(req, r.clone()); return r; }).catch(() => hit);
         return hit || net;
       }))
+    );
+    return;
+  }
+
+  // Manifest e íconos: primero la red, para que el ícono instalado siempre sea el más reciente
+  if (url.origin === location.origin && (url.pathname.endsWith(".webmanifest") || url.pathname.startsWith("/icons/") || url.pathname === "/favicon.ico")) {
+    e.respondWith(
+      fetch(req).then(r => { if (r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(req, copy)); } return r; })
+        .catch(() => caches.match(req))
     );
     return;
   }
