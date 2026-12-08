@@ -152,8 +152,36 @@ input:focus,select:focus{outline:2px solid var(--gold);outline-offset:0}
 .okbox{background:#10301f;border:1px solid #1f6a43;color:#a6e9c4;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:10px}
 .big{font-family:Poppins,system-ui,sans-serif;font-weight:800;font-size:26px;color:var(--gold2)}
 .rankchips{display:flex;gap:6px;flex-wrap:wrap}
-.rankchips button{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:6px 11px;cursor:pointer;font-weight:600;font-size:13px;font-family:Poppins,sans-serif}
-.rankchips button.on{background:var(--grad);border-color:transparent;color:#fff}
+.rankchips{gap:8px}
+.rankchips button{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:7px;border-radius:99px;padding:7px 14px 7px 9px;cursor:pointer;font-weight:700;font-size:13px;font-family:Poppins,sans-serif;letter-spacing:.01em;
+ color:var(--t);border:1px solid var(--b);
+ background:linear-gradient(180deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,.08) 46%,rgba(0,0,0,.12) 54%,rgba(0,0,0,.28) 100%),linear-gradient(110deg,var(--d) 0%,var(--m) 28%,var(--l) 46%,var(--m) 62%,var(--e) 82%,var(--d) 100%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.45);
+ text-shadow:0 1px 0 rgba(255,255,255,.18),0 -1px 0 rgba(0,0,0,.25);
+ filter:saturate(.75) brightness(.85);opacity:.92;transition:filter .25s,opacity .25s,transform .2s,box-shadow .25s}
+.rankchips button svg{width:19px;height:19px;flex:none;color:var(--ic);filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.rankchips button span{color:var(--t)}
+.rankchips button.lt span{text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.rankchips button.dk span{text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 6px rgba(0,0,0,.45)}
+.rankchips button::after{content:"";position:absolute;top:-30%;bottom:-30%;left:-60%;width:40%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);opacity:0;pointer-events:none}
+.rankchips button:hover{filter:none;opacity:1}
+.rankchips button:hover::after{animation:rkShine .9s ease}
+.rankchips button.on{filter:none;opacity:1;transform:translateY(-1px) scale(1.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 3px rgba(0,0,0,.35),0 0 0 2px rgba(10,10,10,.9),0 0 0 3.5px var(--b),0 0 22px var(--b)}
+.rankchips button.on::after{animation:rkShine 2.6s ease-in-out infinite}
+@keyframes rkShine{0%{left:-60%;opacity:0}15%{opacity:1}60%{left:130%;opacity:1}100%{left:130%;opacity:0}}
+@media (prefers-reduced-motion:reduce){.rankchips button::after{animation:none!important}}
+.rankchips button[data-rank="BR"]{--ic:#ffd2a6;--d:#4a2410;--m:#b8682c;--l:#f6c08c;--e:#7d3f17;--t:#fff;--b:#d98a4a}
+.rankchips button[data-rank="BE"]{--ic:#ffb48c;--d:#3a140a;--m:#9a3f22;--l:#f0a078;--e:#6a2412;--t:#fff;--b:#c9603a}
+.rankchips button[data-rank="PL"]{--ic:#5f646b;--d:#5f646b;--m:#cfd4da;--l:#ffffff;--e:#8e949b;--t:#1b1d20;--b:#e6eaee}
+.rankchips button[data-rank="PE"]{--ic:#f2f5f8;--d:#2e3338;--m:#8d949c;--l:#e3e7eb;--e:#4c5258;--t:#fff;--b:#aab1b8}
+.rankchips button[data-rank="OR"]{--ic:#7a520e;--d:#6e4a0c;--m:#d9a73e;--l:#fff1b0;--e:#a5741a;--t:#2a1a00;--b:#f1c95b}
+.rankchips button[data-rank="PT"]{--ic:#6e6a7a;--d:#7d7a86;--m:#e4e1ea;--l:#ffffff;--e:#b3aebf;--t:#221f2a;--b:#f0ecf7}
+.rankchips button[data-rank="DI"]{--ic:#3f7bb3;--d:#4b6a87;--m:#c4e2ff;--l:#ffffff;--e:#83acd2;--t:#0e2233;--b:#dff0ff}
+.rankchips button[data-rank="DD"]{--ic:#e6f3ff;--d:#24477a;--m:#8fc2ff;--l:#eef7ff;--e:#4f82c4;--t:#fff;--b:#a9d2ff}
+.rankchips button[data-rank="TD"]{--ic:#1d6f7d;--d:#1d5a63;--m:#8ee6f5;--l:#effdff;--e:#3f9fb1;--t:#06262c;--b:#b6f3ff}
+.rankchips button[data-rank="DC"]{--ic:#ffffff;--d:#3f2f74;--m:#c6b6ff;--l:#ffffff;--e:#7d68cc;--t:#fff;--b:#f1c95b}
+.rankchips button[data-rank="LG"]{--ic:#f1c95b;--d:#050505;--m:#2a2a2a;--l:#6b6b6b;--e:#141414;--t:#f1c95b;--b:#d9a73e}
+
 
 /* === Imágenes Ruta Diamante === */
 body{background:var(--bg)}
@@ -437,6 +465,22 @@ const UNITS=[{k:'K2',n:'Línea con Kit 200',vb:200,kit:true},{k:'K5',n:'Línea c
 const RI=k=>R.findIndex(r=>r.k===k);
 const RK=k=>R.find(r=>r.k===k)||UNITS.find(u=>u.k===k);
 const TARGETS=R.filter(r=>r.vb);
+const _G='<path d="M6 3h12l4 6-10 12L2 9z" fill="currentColor" opacity=".9"/><path d="M2 9h20M8 3l4 18 4-18M6 3l2 6m10-6-2 6" stroke="rgba(0,0,0,.35)" stroke-width="1" fill="none"/>';
+const RK_TONE={"BR": "dk", "BE": "dk", "PL": "lt", "PE": "dk", "OR": "lt", "PT": "lt", "DI": "lt", "DD": "dk", "TD": "lt", "DC": "dk", "LG": "dk"};
+function rankIcon(k){
+ const medal=(star)=>'<svg viewBox="0 0 24 24"><path d="M7 1h4l2 6H9zM13 1h4l-2 6h-4z" fill="currentColor" opacity=".55"/><circle cx="12" cy="15" r="7.5" fill="currentColor"/><circle cx="12" cy="15" r="5.3" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="1.2"/>'+(star?'<path d="M12 11.3l1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.2-2.3 1.2.5-2.5-1.8-1.7 2.5-.3z" fill="rgba(0,0,0,.45)"/>':'')+'</svg>';
+ const gem=(sc,x,y)=>'<g transform="translate('+x+' '+y+') scale('+sc+')">'+_G+'</g>';
+ switch(k){
+  case 'BR':case 'PL':case 'OR':return medal(false);
+  case 'BE':case 'PE':return medal(true);
+  case 'PT':return '<svg viewBox="0 0 24 24"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z" fill="currentColor"/><path d="M12 6l5.2 3v6L12 18l-5.2-3V9z" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="1.2"/></svg>';
+  case 'DI':return '<svg viewBox="0 0 24 24">'+_G+'</svg>';
+  case 'DD':return '<svg viewBox="0 0 24 24">'+gem(.62,0,7)+gem(.62,9,2)+'</svg>';
+  case 'TD':return '<svg viewBox="0 0 24 24">'+gem(.5,0,10)+gem(.5,6,2)+gem(.5,12,10)+'</svg>';
+  case 'DC':return '<svg viewBox="0 0 24 24"><path d="M5 6l3 3 4-5 4 5 3-3-1 5H6z" fill="#f1c95b"/>'+gem(.62,4.6,10)+'</svg>';
+  case 'LG':return '<svg viewBox="0 0 24 24"><path d="M4 8l4 4 4-7 4 7 4-4-2 10H6z" fill="currentColor"/><rect x="6" y="19" width="12" height="2.5" rx="1" fill="currentColor"/><circle cx="12" cy="13.5" r="1.6" fill="rgba(0,0,0,.45)"/></svg>';
+ }return '';}
+
 
 /* ===== Utilidades ===== */
 const $=id=>document.getElementById(id);
@@ -563,7 +607,7 @@ function renderHeader(){const m=M(),p=plan(m);$('hRank').textContent=p.T.n.toUpp
 
 function renderPlaneador(){
   const m=M(),p=plan(m);
-  $('rankChips').innerHTML=TARGETS.map(r=>`<button data-rank="${r.k}" class="${r.k===m.target?'on':''}">${r.n}</button>`).join('');
+  $('rankChips').innerHTML=TARGETS.map(r=>`<button data-rank="${r.k}" class="${RK_TONE[r.k]||''} ${r.k===m.target?'on':''}">${rankIcon(r.k)}<span>${r.n}</span></button>`).join('');
   const T=p.T;
   $('rankReq').innerHTML=[['Volumen personal',f(T.vd)+' pts'],['Líneas activas',T.ln],['Volumen balanceado',f(T.vb)+' pts'],['Máximo por línea',f(T.cap)+' pts (40%)']].map(x=>`<div class="kpi"><div class="lbl">${x[0]}</div><div class="val" style="font-size:22px">${x[1]}</div></div>`).join('');
   $('pL0').value=m.L0;$('pL').value=m.L;$('pBuf').value=m.buf;$('pFill').value=m.fill;
