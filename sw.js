@@ -1,5 +1,5 @@
 // Ruta Diamante — service worker: funciona sin internet y se actualiza solo
-const VERSION = "ruta-diamante-2026-12-08-2";
+const VERSION = "ruta-diamante-2026-12-08-3";
 const CORE = [
   "./", "index.html", "manifest.webmanifest", "favicon.ico",
   "icons/rd-icon-192.png", "icons/rd-icon-512.png", "icons/rd-apple-touch-icon.png",
