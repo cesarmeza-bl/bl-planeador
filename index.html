@@ -683,6 +683,14 @@ function renderSocios(){
     <div class="note" style="margin-top:6px">${P.kit?f(c.pp||0)+' / '+P.vb+' pts':f(c.vb||0)+' / '+f(P.vb)+' · '+(+c.la||0)+'/'+P.ln+' líneas · '+(+c.pp||0)+'/'+P.vd+' pts'}</div></div>`;}).join(''):'<div class="note">Aún no hay socios marcados. Márcalos en “Mis líneas”.</div>';
 }
 
+function updateCard(i){
+  const card=document.querySelector(`[data-card="${i}"]`);if(!card){renderSocios();return;}
+  const m=M(),P=plan(m).P,c=cand(m,i),ok=candOk(m,i),goal=P.vb,cur=P.kit?(+c.pp||0):(+c.vb||0);
+  card.classList.toggle('ok',!!ok);
+  const pill=card.querySelector('.pill');if(pill){pill.className='pill '+(ok?'p-ok':'p-warn');pill.textContent=ok?(P.kit?'Lista':P.n):'En proceso';}
+  const bar=card.querySelector('.bar i');if(bar)bar.style.width=Math.min(100,cur/goal*100)+'%';
+  const note=card.querySelector('.note');if(note)note.textContent=P.kit?f(c.pp||0)+' / '+P.vb+' pts':f(c.vb||0)+' / '+f(P.vb)+' · '+(+c.la||0)+'/'+P.ln+' líneas · '+(+c.pp||0)+'/'+P.vd+' pts';
+}
 function weekDefs(m,p){
   const c=cps(m,p);const {y,m:mo}=parseKey(VIEWK);const ld=lastDay(y,mo);const ab=MES[mo];
   const prev=[m.L0,c[0].dir,c[1].dir,c[2].dir];const d=c.map((x,i)=>Math.max(0,x.dir-prev[i]));
@@ -836,7 +844,7 @@ document.addEventListener('input',e=>{
   if(t.dataset.k&&t.dataset.i!==undefined&&t.type!=='checkbox'){const l=m.lines[+t.dataset.i];l[t.dataset.k]=t.type==='number'?(+t.value||0):t.value;save();renderTablero();
     if(t.dataset.k==='pts'){const row=t.closest('tr'),p=+t.value||0,T=RK(m.target);row.querySelector('[data-c=act]').innerHTML=p>=100?'<span class="pill p-ok">Activa</span>':'<span class="pill p-off">No</span>';row.querySelector('[data-c=cnt]').innerHTML=f(Math.min(p,T.cap))+(p>T.cap?' <span class="pill p-warn">tope</span>':'');}
     else renderSocios();return;}
-  if(t.dataset.cd!==undefined){cand(m,+t.dataset.cd)[t.dataset.k]=+t.value||0;save();renderTablero();keepFocus(null,renderSocios,t);return;}
+  if(t.dataset.cd!==undefined){cand(m,+t.dataset.cd)[t.dataset.k]=+t.value||0;save();renderTablero();updateCard(+t.dataset.cd);return;}
   if(t.id==='aInv'||t.id==='aCl'){m.act[t.id==='aInv'?'inv':'cl']=Math.min(10,Math.max(1,+t.value||1));save();keepFocus(t.id,renderAct);return;}
   if(t.dataset.log){const d=t.dataset.log;m.log[d]=m.log[d]||[0,0,0,0];m.log[d][+t.dataset.j]=+t.value||0;save();renderLogTot();return;}
   if(['k500','k200','kIni'].includes(t.id)){m.kits[t.id]=+t.value||0;save();renderFR();return;}
